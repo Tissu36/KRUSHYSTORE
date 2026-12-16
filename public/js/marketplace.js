@@ -248,6 +248,10 @@ async function handleAuth(mode) {
 async function createListing(event) {
   event.preventDefault();
   if (!state.user) return;
+  if (!$("sellerTermsAccepted")?.checked) {
+    message($("listingMessage"), "Please read and accept the Marketplace Terms & Risk Disclosure before submitting.", true);
+    return;
+  }
   const form = event.currentTarget;
   const submit = $("submitListing");
   submit.disabled = true;
@@ -276,6 +280,8 @@ async function createListing(event) {
       access_type: $("listingAccess").value,
       cosmetic_count: $("listingCosmetics").value ? Number($("listingCosmetics").value) : null,
       screenshot_urls: screenshotUrls,
+      seller_terms_version: "2026-12-16",
+      seller_terms_accepted_at: new Date().toISOString(),
       status: "pending"
     };
     const { error } = await state.supabase.from("listings").insert(payload);
