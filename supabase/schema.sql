@@ -4,6 +4,8 @@
 
 create extension if not exists pgcrypto;
 
+create schema if not exists private;
+
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   username text not null default 'Player',
@@ -16,6 +18,7 @@ create table if not exists public.profiles (
 create table if not exists public.user_roles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role text not null default 'member' check (role in ('member', 'admin')),
+  is_suspended boolean not null default false,
   created_at timestamptz not null default now()
 );
 
@@ -50,7 +53,7 @@ create index if not exists listings_public_feed_idx on public.listings(status, c
 create index if not exists listings_seller_idx on public.listings(seller_id, created_at desc);
 create index if not exists reports_status_idx on public.listing_reports(status, created_at desc);
 
-create or replace function public.handle_new_user()
+create or replace function private.handle_new_user()
 returns trigger
 language plpgsql
 security definer
@@ -75,7 +78,8 @@ $$;
 drop trigger if exists on_auth_user_created_krushystore on auth.users;
 create trigger on_auth_user_created_krushystore
 after insert on auth.users
-for each row execute procedure public.handle_new_user();
+for each row execute procedure private.handle_new_user();
+revoke all on function private.handle_new_user() from public, anon, authenticated;
 
 create or replace function public.set_updated_at()
 returns trigger
@@ -136,6 +140,7 @@ on public.listings for insert to authenticated
 with check (
   seller_id = (select auth.uid())
   and status in ('draft','pending')
+  and exists (select 1 from public.user_roles r where r.user_id = (select auth.uid()) and r.is_suspended = false)
 );
 
 drop policy if exists "Sellers can edit unapproved listings" on public.listings;
@@ -148,6 +153,7 @@ using (
 with check (
   seller_id = (select auth.uid())
   and status in ('draft','pending')
+  and exists (select 1 from public.user_roles r where r.user_id = (select auth.uid()) and r.is_suspended = false)
 );
 
 drop policy if exists "Admins can moderate listings" on public.listings;
