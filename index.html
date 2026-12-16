@@ -25,13 +25,51 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 @media(max-width:850px){.categoryGrid{grid-template-columns:repeat(2,1fr)}.cosmeticGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:34px;min-height:330px}.orbit{width:220px;height:220px}.orbCore{width:120px;height:120px}}
 @media(max-width:620px){.wrap{width:calc(100% - 24px)}header{height:66px}.brand{font-size:15px}.mark{width:32px;height:32px}.nav{gap:12px;font-size:10px}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.nav .navCta{padding:9px 10px}.hero{grid-template-columns:1fr;padding:26px 21px 12px;margin-top:15px;min-height:unset}.hero h1{font-size:47px;letter-spacing:-2px}.hero p{font-size:12px}.heroVisual{min-height:195px;margin-top:8px}.orbit{width:185px;height:185px}.orbCore{width:102px;height:102px}.orbCore b{font-size:53px}.tagA{left:0;top:14px}.tagB{right:0;bottom:12px}.trust{gap:7px;margin-bottom:29px}.trustItem{padding:12px 9px}.trustItem b{font-size:13px}.trustItem small{font-size:7px}.sectionHead{align-items:stretch;flex-direction:column}.sectionHead h2{font-size:24px}.search{width:100%}.categoryGrid{gap:8px}.category{min-height:116px;padding:13px}.catalogTools{align-items:stretch;flex-direction:column}.cosmeticsPanel{padding:15px}.cosmeticGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cosmeticArt{height:130px}.cosmeticSearchRow{flex-direction:column}.infoGrid{grid-template-columns:1fr}.footerRow{display:block}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.hidden{display:none!important}
+#authButtons{display:flex;gap:7px;align-items:center}
+.navAuth{border:1px solid #ffffff24;background:#ffffff09;color:#f5f5fb;border-radius:9px;padding:9px 11px;font-size:10px;font-weight:900;cursor:pointer}
+.navAuthPrimary{background:linear-gradient(115deg,#8c67f5,#548ef3);border-color:transparent}
+.accountPanel{margin:38px 0;padding:22px;border:1px solid #ffffff18;border-radius:19px;background:linear-gradient(145deg,#171626,#101722)}
+.accountTop{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.accountTop h2{margin:6px 0 0;font-size:25px}.accountTop p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.accountColumns{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:17px}
+.accountBox{padding:17px;border:1px solid #ffffff16;border-radius:14px;background:#0d111b;min-width:0}
+.accountBox h3{font-size:15px;margin:0 0 7px}.mutedText{font-size:10px;color:#9ba5b9;line-height:1.6}
+.listingForm{display:grid;gap:10px;margin-top:13px}
+.listingForm label,.authModal label{display:grid;gap:6px;color:#bfc7d8;font-size:10px;font-weight:800}
+.listingForm input,.listingForm textarea,.listingForm select,.authModal input:not([type=hidden]){width:100%;min-width:0;border:1px solid #ffffff20;border-radius:9px;background:#151a28;color:#f6f6fc;padding:10px;font:inherit;font-size:11px;outline:none}
+.listingForm textarea{resize:vertical}.listingForm input:focus,.listingForm textarea:focus,.listingForm select:focus,.authModal input:focus{border-color:#9b70ff}
+.listingForm input[type=file]{font-size:9px}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.formMessage{min-height:15px;font-size:10px;color:#b9e68c;line-height:1.5;margin:0}.errorText{color:#ff9696!important}
+.sellerRow,.moderationRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff12}
+.sellerRow:last-child,.moderationRow:last-child{border-bottom:0}
+.sellerRow b,.moderationRow b{font-size:10px;display:block}.sellerRow small,.moderationRow small{display:block;color:#98a3b8;font-size:9px;margin-top:4px}
+.statusPill{border-radius:99px;padding:5px 8px;font-size:8px;text-transform:uppercase;font-weight:900;background:#ffffff12;color:#c6cbe0}
+.status-approved{color:#b8f36c;background:#b8f36c18}.status-pending{color:#f1c56b;background:#f1c56b18}.status-rejected,.status-removed{color:#ff9999;background:#ff777718}
+.moderationActions{display:flex;gap:6px}.moderationActions button{padding:7px 9px;font-size:9px}
+.listingResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.listingCard{border:1px solid #ffffff17;border-radius:14px;background:#111520;overflow:hidden;min-width:0}
+.listingThumb{height:155px;background:radial-gradient(circle,#8e68ff30,transparent 65%),#171c2b;display:grid;place-items:center;color:#a78aff;font-size:35px}
+.listingThumb img{width:100%;height:100%;object-fit:cover}
+.listingBody{padding:13px}.listingMeta{display:flex;gap:6px;flex-wrap:wrap}.listingMeta span{font-size:8px;border:1px solid #ffffff1c;padding:4px 6px;border-radius:99px;color:#b6a0ff}
+.listingBody h3{font-size:13px;margin:10px 0 5px}.listingBody p{font-size:10px;line-height:1.6;color:#9ba5b9;min-height:32px}
+.listingFoot{display:flex;justify-content:space-between;gap:7px;align-items:center;font-size:8px;color:#aab2c5;margin:12px 0}.listingPrice{font-size:14px;font-weight:900;color:#c7b3ff}
+.listingReport{font-size:8px;padding:7px 9px}
+.authModal{display:grid;gap:11px}.authModal>p{margin:0}
+.authSubmit{width:100%}
+#listingResults>.emptyState{grid-column:1/-1}
+@media(max-width:850px){.listingResults{grid-template-columns:repeat(2,minmax(0,1fr))}.accountColumns{grid-template-columns:1fr}}
+@media(max-width:620px){#authButtons{gap:5px}.navAuth{padding:8px;font-size:9px}.accountPanel{padding:14px}.listingResults{grid-template-columns:1fr}.listingThumb{height:190px}.formGrid{grid-template-columns:1fr}.moderationRow{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
 <div class="wrap" id="store">
 <header>
 <a class="brand" href="#" aria-label="KRUSHYSTORE home"><span class="mark">K</span><span>KRUSHY<em>STORE</em></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="#categories">Categories</a><a href="#catalogue">Marketplace</a><a href="#cosmetics">Cosmetics API</a><a class="navCta" href="#catalogue">Browse store ↗</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#categories">Categories</a><a href="#catalogue">Marketplace</a><a href="#cosmetics">Cosmetics API</a><a class="navCta" href="#catalogue">Browse store ↗</a><span id="authButtons"><button class="navAuth" id="signInOpen" type="button">Sign in</button><button class="navAuth navAuthPrimary" id="signUpOpen" type="button">Join</button><button class="navAuth hidden" id="signOutButton" type="button">Sign out</button></span></nav>
 </header>
 <main>
 <section class="hero">
@@ -55,7 +93,26 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 <section id="catalogue">
 <div class="sectionHead"><div><div class="eyebrow">THE MARKET</div><h2>Account catalogue</h2><p>Only real listings with seller-provided details belong here.</p></div><input class="search" id="listingSearch" type="search" placeholder="Search account listings…" aria-label="Search account listings"></div>
 <div class="catalogTools"><div class="filters" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Competitive">Competitive</button><button data-filter="OG">OG</button><button data-filter="Stacked">Stacked</button><button data-filter="Rare">Rare</button><button data-filter="Exclusive">Exclusive</button><button data-filter="Starter">Starter</button><button data-filter="NFA">NFA</button></div><span class="resultCount" id="resultCount">0 verified listings</span></div>
-<div class="emptyState" id="listingState"><div class="emptyIcon">⌕</div><h3>No account listings yet</h3><p>The old demo account and made-up locker totals have been removed. Add actual stock, ownership evidence, price, platform/access details and seller information through a secure admin system before publishing any listing. This static storefront does not pretend to verify account ownership.</p></div>
+<div id="listingResults"><div class="emptyState" id="listingState"><div class="emptyIcon">⌕</div><h3>Loading approved listings…</h3><p>Public listings are loaded from the secure marketplace database.</p></div></div>
+</section>
+<section class="accountPanel hidden" id="accountPanel">
+<div class="accountTop"><div><div class="eyebrow">YOUR KRUSHYSTORE</div><h2>Seller dashboard</h2><p id="accountGreeting">Manage your seller account.</p></div><span class="apiPill" id="backendStatus">Supabase backend</span></div>
+<div class="accountContent">
+<div class="accountColumns">
+<div class="accountBox" id="sellerTools"><h3>Create a listing</h3><p class="mutedText">New listings enter the moderation queue and are not public until approved.</p>
+<form id="listingForm" class="listingForm">
+<label>Listing title<input id="listingTitle" required maxlength="90" placeholder="Example: OG locker collection"></label>
+<label>Description<textarea id="listingDescription" required maxlength="1800" rows="3" placeholder="Describe the account accurately. Never include passwords or recovery codes."></textarea></label>
+<div class="formGrid"><label>Price (CAD)<input id="listingPrice" type="number" min="1" max="100000" step=".01" required></label><label>Cosmetics count<input id="listingCosmetics" type="number" min="0" max="10000" placeholder="Optional"></label></div>
+<div class="formGrid"><label>Category<select id="listingCategory"><option>Competitive</option><option>OG</option><option>Stacked</option><option>Rare</option><option>Exclusive</option><option>Starter</option><option>NFA</option></select></label><label>Platform<select id="listingPlatform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Multi-platform</option><option>Other</option></select></label></div>
+<label>Access type<select id="listingAccess"><option>Full Access</option><option>Email Change</option><option>Other</option></select></label>
+<label>Screenshots (up to 5, 5 MB each)<input id="listingImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<button class="primary" id="submitListing" type="submit">Submit for review</button><p id="listingMessage" class="formMessage" aria-live="polite"></p>
+</form></div>
+<div class="accountBox"><h3>Your listings</h3><div id="myListings"><p class="mutedText">Loading your listings…</p></div></div>
+</div>
+<div class="accountBox hidden" id="adminTools"><h3>Admin moderation</h3><p class="mutedText">Approve or reject submitted listings. Admin access is assigned securely in Supabase, never through browser metadata.</p><div id="moderationQueue"><p class="mutedText">Loading moderation queue…</p></div></div>
+</div>
 </section>
 <section class="cosmeticsPanel" id="cosmetics">
 <div class="cosmeticsTop"><div><div class="eyebrow">LIVE GAME DATA</div><h2>Cosmetics explorer</h2><p>Look up real Fortnite cosmetic records and artwork.</p></div><span class="apiPill"><span class="apiDot" id="apiDot"></span><span id="apiStatus">API not queried</span></span></div>
@@ -70,13 +127,22 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 </main>
 <footer><div class="footerRow"><div><strong style="color:#e8eaf4;letter-spacing:1px">KRUSHYSTORE</strong><br>Fortnite account marketplace.</div><div class="notice">Independent fan-made storefront. Not affiliated with or endorsed by Epic Games.</div></div></footer>
 </div>
+<div class="modalOverlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<div class="modal authModal"><div class="modalHead"><h3 id="authTitle">Your KRUSHYSTORE account</h3><button class="close" id="authClose" type="button" aria-label="Close">×</button></div>
+<p>Create an account to submit listings, track reviews and report suspicious posts.</p>
+<input type="hidden" id="authMode" value="signin">
+<div id="authUsernameWrap" class="hidden"><label>Username<input id="authUsername" maxlength="24" placeholder="Your seller name"></label></div>
+<label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+<button class="primary authSubmit" id="authSubmit" type="button">Sign in</button><p id="authMessage" class="formMessage" aria-live="polite"></p>
+</div></div>
 <div class="modalOverlay" id="cosmeticModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <div class="modal"><div class="modalHead"><h3 id="modalTitle">Cosmetic details</h3><button class="close" id="modalClose" type="button" aria-label="Close">×</button></div><div class="modalArt" id="modalArt"></div><div class="modalMeta" id="modalMeta"></div><p id="modalDescription"></p></div>
 </div>
 <script>
 (function(){
 "use strict";
-const API="https://fortnite-api.com/v2/cosmetics/br/search/all";
+const API="/api/cosmetics";
 const $=id=>document.getElementById(id);
 const grid=$("cosmeticGrid"),search=$("cosmeticSearch"),status=$("apiStatus"),dot=$("apiDot");
 let currentCategory="All",lastResults=[];
@@ -138,5 +204,6 @@ $("cosmeticModal").addEventListener("click",event=>{if(event.target===$("cosmeti
 document.addEventListener("keydown",event=>{if(event.key==="Escape")$("cosmeticModal").classList.remove("open");});
 })();
 </script>
+<script type="module" src="/js/marketplace.js"></script>
 </body>
 </html>
