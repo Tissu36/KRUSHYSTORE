@@ -92,7 +92,11 @@ The marketplace disclosure explains that external platforms may restrict account
 - Confirm approved listings appear publicly and rejected/pending listings remain private.
 - Confirm a seller can upload only into their own UUID folder in `listing-images`.
 
-## 9. Scope and limitations
+## 9. Privacy and support contact
+
+The storefront displays a privacy notice describing the account, listing, screenshot, report, hosting, and payment-provider data flows. Before public launch, publish a working support contact and define how users can request access, correction, or deletion of their information. Confirm the privacy notice and retention practices with a qualified professional for the operator's jurisdiction.
+
+## 10. Scope and limitations
 
 - SellAuth hosted checkout is wired through a server-side Vercel configuration endpoint; it is not active until the owner supplies the shop's hosted checkout URL.
 - Fortnite cosmetics metadata is not proof that a seller owns a cosmetic or account.
