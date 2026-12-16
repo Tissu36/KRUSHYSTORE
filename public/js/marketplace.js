@@ -277,7 +277,7 @@ boot();
   users.innerHTML = data.users?.length ? data.users.map((user) =>
     '<div class="moderationRow"><div><b>' + escapeHtml(user.email || user.username) + '</b><small>' + escapeHtml(user.username) + ' · ' + escapeHtml(user.role) + (user.is_suspended ? ' · suspended' : '') + '</small></div><div class="moderationActions"><button class="secondary" data-role="' + user.id + '" data-next-role="' + (user.role === "admin" ? "member" : "admin") + '">' + (user.role === "admin" ? "Remove admin" : "Make admin") + '</button><button class="secondary" data-suspend="' + user.id + '" data-next-suspended="' + (!user.is_suspended) + '">' + (user.is_suspended ? "Unsuspend" : "Suspend") + '</button></div></div>'
   ).join("") : '<p class="mutedText">No user records.</p>';
-  users.querySelectorAll("[data-role]").forEach((button) => button.addEventListener("click", () => updateUser(button.dataset.role, button.dataset.nextRole, button.parentElement.querySelector("[data-suspend]")?.dataset.nextSuspended === "true" ? false : false)));
+  users.querySelectorAll("[data-role]").forEach((button) => button.addEventListener("click", () => { const row = data.users.find((user) => user.id === button.dataset.role); updateUser(row.id, button.dataset.nextRole, row.is_suspended); }));
   users.querySelectorAll("[data-suspend]").forEach((button) => button.addEventListener("click", () => {
     const row = data.users.find((user) => user.id === button.dataset.suspend);
     updateUser(row.id, row.role, button.dataset.nextSuspended === "true");
