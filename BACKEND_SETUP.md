@@ -71,13 +71,15 @@ The Supabase hosted Edge Function runtime supplies project environment variables
 | --- | --- |
 | `SELLAUTH_CHECKOUT_URL` | The complete HTTPS hosted checkout link copied from SellAuth |
 
-5. Redeploy KRUSHYSTORE. The SellAuth section will reveal its secure checkout button when the URL is valid.
+5. Redeploy KRUSHYSTORE. The SellAuth section will reveal its checkout link when the URL is valid.
+
+Important: this is one standalone hosted checkout URL. It is not connected to individual marketplace listing prices, order tracking, escrow, or automatic delivery. Do not describe it as a complete listing purchase flow until those features are implemented and tested.
 
 This integration uses SellAuth's hosted checkout link, so no SellAuth API key is needed in the browser. Never paste an API key or webhook signing secret into frontend code or GitHub. If you later move to SellAuth's server-side Checkout API, its API key must be stored only as a server-side Vercel environment variable.
 
 ## 7. Marketplace terms and seller acknowledgement
 
-The storefront includes a Marketplace Terms & Risk Disclosure. Sellers must tick the acknowledgement before a listing can be submitted. The listing stores the acknowledged terms version and timestamp. This is a record of the seller's acknowledgement, not a guarantee that any transaction is lawful or that KRUSHYSTORE has no legal responsibilities. Have a qualified lawyer review the terms before launch.
+The storefront includes a Marketplace Terms & Risk Disclosure. Sellers must tick the acknowledgement before a listing can be submitted. The disclosure is informational and does not make third-party account transfers permitted or remove legal obligations. The listing stores the acknowledged terms version and timestamp. This is a record of the seller's acknowledgement, not a guarantee that any transaction is lawful or that KRUSHYSTORE has no legal responsibilities. Have a qualified lawyer review the terms before launch.
 
 The marketplace disclosure explains that external platforms may restrict account transfers, that KRUSHYSTORE cannot guarantee continued access or transferability, and that sellers remain responsible for accurate listings and their own obligations. It does not override platform terms or statutory consumer rights.
 
