@@ -31,6 +31,8 @@ create table if not exists public.listings (
   category text not null check (category in ('Competitive','OG','Stacked','Rare','Exclusive','Starter','NFA')),
   platform text not null check (platform in ('PC','PlayStation','Xbox','Nintendo Switch','Multi-platform','Other')),
   access_type text not null check (access_type in ('Full Access','Email Change','Other')),
+  seller_terms_version text not null default '2026-12-16',
+  seller_terms_accepted_at timestamptz not null default now(),
   cosmetic_count integer check (cosmetic_count is null or cosmetic_count between 0 and 10000),
   screenshot_urls text[] not null default '{}',
   status text not null default 'pending' check (status in ('draft','pending','approved','rejected','removed')),
