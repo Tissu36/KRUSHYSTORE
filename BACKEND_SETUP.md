@@ -60,7 +60,22 @@ Deploy \`supabase/functions/admin-listings/index.ts\` as the \`admin-listings\` 
 
 The Supabase hosted Edge Function runtime supplies project environment variables. If your project uses custom secret names, configure the expected server-side secret without exposing it to the browser.
 
-## 6. Verify
+## 6. Configure SellAuth checkout
+
+1. Create or open your SellAuth shop at [SellAuth](https://mysellauth.com/).
+2. Connect the payment providers you want to offer in SellAuth, such as PayPal and any supported crypto methods. The payment methods visible to buyers depend on what is enabled and approved in that shop.
+3. Create a hosted checkout link for the product you intend to sell.
+4. In Vercel, add this Environment Variable for Production (and Preview if needed):
+
+| Name | Value |
+| --- | --- |
+| `SELLAUTH_CHECKOUT_URL` | The complete HTTPS hosted checkout link copied from SellAuth |
+
+5. Redeploy KRUSHYSTORE. The SellAuth section will reveal its secure checkout button when the URL is valid.
+
+This integration uses SellAuth's hosted checkout link, so no SellAuth API key is needed in the browser. Never paste an API key or webhook signing secret into frontend code or GitHub. If you later move to SellAuth's server-side Checkout API, its API key must be stored only as a server-side Vercel environment variable.
+
+## 7. Verify
 
 - Create a regular account and confirm it can submit a listing.
 - Confirm a regular account cannot see unapproved listings or approve its own listing.
@@ -71,7 +86,7 @@ The Supabase hosted Edge Function runtime supplies project environment variables
 
 ## Scope and limitations
 
-- Payments are intentionally excluded as requested.
+- SellAuth hosted checkout is wired through a server-side Vercel configuration endpoint; it is not active until the owner supplies the shop's hosted checkout URL.
 - Fortnite cosmetics metadata is not proof that a seller owns a cosmetic or account.
 - Account ownership, recovery access, and transferability cannot be verified by the public cosmetics API.
 - The marketplace should not request passwords, recovery codes, or other account credentials from sellers or buyers.
