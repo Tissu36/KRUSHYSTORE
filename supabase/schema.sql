@@ -41,6 +41,11 @@ create table if not exists public.listings (
   updated_at timestamptz not null default now()
 );
 
+-- Keep existing KRUSHYSTORE databases compatible when this schema is re-run.
+alter table public.listings
+  add column if not exists seller_terms_version text not null default '2026-12-16',
+  add column if not exists seller_terms_accepted_at timestamptz not null default now();
+
 create table if not exists public.listing_reports (
   id uuid primary key default gen_random_uuid(),
   listing_id uuid not null references public.listings(id) on delete cascade,
