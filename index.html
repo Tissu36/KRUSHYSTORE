@@ -60,7 +60,7 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 .authModal{display:grid;gap:11px}.authModal>p{margin:0}
 .authSubmit{width:100%}
 .paymentPanel{display:flex;justify-content:space-between;align-items:center;gap:22px;margin:35px 0;padding:24px;border:1px solid #ffffff1b;border-radius:18px;background:linear-gradient(115deg,#171625,#14222e)}
-.paymentCopy{max-width:650px}.paymentCopy h2{font-size:24px;letter-spacing:-.7px;margin:8px 0}.paymentCopy p{font-size:11px;color:#aeb7ca;line-height:1.7;margin:0 0 9px}.paymentStatus{font-size:10px;color:#aeb7ca}.paymentAction{display:grid;justify-items:end;gap:9px;min-width:210px}.paymentMarks{display:flex;gap:7px}.paymentMarks span{font-size:9px;font-weight:900;border:1px solid #ffffff25;border-radius:8px;padding:7px 10px;background:#ffffff09}.paymentButton{white-space:nowrap}.paymentAction small{font-size:8px;color:#909bb0;text-align:right;max-width:240px}
+.termsPanel{margin:34px 0 12px;padding:22px;border:1px solid #ffffff16;border-radius:18px;background:#11131c}.termsContent{max-width:900px;color:#aeb7ca;font-size:11px;line-height:1.75}.termsContent h3{color:#f1efff;font-size:13px;margin:19px 0 5px}.termsContent p{margin:0 0 10px}.termsCheck{display:flex!important;align-items:flex-start;gap:9px;font-size:10px!important;line-height:1.6;color:#c5c8d8}.termsCheck input{margin-top:3px;flex:0 0 auto}.termsCheck a{color:#c0a5ff;text-decoration:underline}.paymentCopy{max-width:650px}.paymentCopy h2{font-size:24px;letter-spacing:-.7px;margin:8px 0}.paymentCopy p{font-size:11px;color:#aeb7ca;line-height:1.7;margin:0 0 9px}.paymentStatus{font-size:10px;color:#aeb7ca}.paymentAction{display:grid;justify-items:end;gap:9px;min-width:210px}.paymentMarks{display:flex;gap:7px}.paymentMarks span{font-size:9px;font-weight:900;border:1px solid #ffffff25;border-radius:8px;padding:7px 10px;background:#ffffff09}.paymentButton{white-space:nowrap}.paymentAction small{font-size:8px;color:#909bb0;text-align:right;max-width:240px}
 @media(max-width:700px){.paymentPanel{align-items:flex-start;flex-direction:column}.paymentAction{justify-items:start}.paymentAction small{text-align:left}}
 #listingResults>.emptyState{grid-column:1/-1}
 @media(max-width:850px){.listingResults{grid-template-columns:repeat(2,minmax(0,1fr))}.accountColumns{grid-template-columns:1fr}}
@@ -110,6 +110,7 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 <div class="formGrid"><label>Category<select id="listingCategory"><option>Competitive</option><option>OG</option><option>Stacked</option><option>Rare</option><option>Exclusive</option><option>Starter</option><option>NFA</option></select></label><label>Platform<select id="listingPlatform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Multi-platform</option><option>Other</option></select></label></div>
 <label>Access type<select id="listingAccess"><option>Full Access</option><option>Email Change</option><option>Other</option></select></label>
 <label>Screenshots (up to 5, 5 MB each)<input id="listingImages" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<label class="termsCheck"><input id="sellerTermsAccepted" type="checkbox" required><span>I have read and agree to the <a href="#marketplaceTerms">Marketplace Terms &amp; Risk Disclosure</a>. I confirm this listing is accurate and I am allowed to offer the item described.</span></label>
 <button class="primary" id="submitListing" type="submit">Submit for review</button><p id="listingMessage" class="formMessage" aria-live="polite"></p>
 </form></div>
 <div class="accountBox"><h3>Your listings</h3><div id="myListings"><p class="mutedText">Loading your listings…</p></div></div>
@@ -131,8 +132,27 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 <article class="info"><b>Clear cosmetic data</b><p>The cosmetics explorer reads public cosmetic metadata. It does not connect to player accounts or prove that a seller owns an item.</p></article>
 <article class="info"><b>Independent storefront</b><p>KRUSHYSTORE is not affiliated with Epic Games. Account transfers may be restricted by Epic's terms. Check the current rules before any transaction.</p></article>
 </section>
+<section class="termsPanel" id="marketplaceTerms">
+<div class="sectionHead"><div><div class="eyebrow">READ BEFORE LISTING OR BUYING</div><h2>Marketplace Terms &amp; Risk Disclosure</h2><p>Last updated December 16, 2026</p></div></div>
+<div class="termsContent">
+<h3>Independent marketplace</h3>
+<p>KRUSHYSTORE is an independent third-party marketplace and is not affiliated with, sponsored by, or endorsed by Epic Games or any game publisher. Trademarks and cosmetic names belong to their respective owners.</p>
+<h3>Third-party accounts and platform rules</h3>
+<p>Third-party platforms may restrict account transfers, sales, sharing, or changes to account ownership. Buyers and sellers are responsible for reviewing and following the applicable platform terms before listing or completing a transaction. KRUSHYSTORE does not promise that an account can be transferred, that access will continue, or that a platform will not restrict an account.</p>
+<h3>Buyer and seller responsibilities</h3>
+<p>Sellers are responsible for having the right to offer what they list, providing accurate descriptions and screenshots, disclosing known limitations, and handling any promises they make to buyers. Buyers are responsible for reviewing listing details and understanding the risks of third-party enforcement, account recovery, access changes, or loss of access.</p>
+<h3>No guarantee; limits of responsibility</h3>
+<p>KRUSHYSTORE does not verify or guarantee account ownership, transferability, continued access, cosmetic ownership, or a third party's decisions. KRUSHYSTORE is not responsible for actions taken by an external platform that are outside its control. Nothing in these terms excludes responsibilities that cannot legally be excluded, limits statutory consumer rights, or removes a seller's responsibility for their own statements, conduct, or obligations.</p>
+<h3>Prohibited information and moderation</h3>
+<p>Never post passwords, recovery codes, payment card details, private email access, or other credentials in a listing or screenshot. KRUSHYSTORE may reject, remove, or restrict listings and accounts to address reports, suspected fraud, inaccurate information, security issues, or legal and platform requirements.</p>
+<h3>Payments and disputes</h3>
+<p>Payments, refunds, chargebacks, and delivery are subject to the terms of the payment provider and any applicable consumer protection laws. A disclaimer does not guarantee a refund outcome or prevent a buyer from exercising legal rights.</p>
+<h3>Acceptance</h3>
+<p>Submitting a listing confirms that the seller has read this disclosure and agrees to follow these marketplace rules. These terms are a general notice, not legal advice, and should be reviewed by a qualified lawyer before commercial launch.</p>
+</div>
+</section>
 </main>
-<footer><div class="footerRow"><div><strong style="color:#e8eaf4;letter-spacing:1px">KRUSHYSTORE</strong><br>Fortnite account marketplace.</div><div class="notice">Independent fan-made storefront. Not affiliated with or endorsed by Epic Games.</div></div></footer>
+<footer><div class="footerRow"><div><strong style="color:#e8eaf4;letter-spacing:1px">KRUSHYSTORE</strong><br>Independent digital marketplace.</div><div class="notice"><a href="#marketplaceTerms">Marketplace terms &amp; risk disclosure</a> · Not affiliated with or endorsed by Epic Games.</div></div></footer>
 </div>
 <div class="modalOverlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
 <div class="modal authModal"><div class="modalHead"><h3 id="authTitle">Your KRUSHYSTORE account</h3><button class="close" id="authClose" type="button" aria-label="Close">×</button></div>
