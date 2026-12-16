@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
 
 const $ = (id) => document.getElementById(id);
 const state = { supabase: null, user: null, profile: null, role: "member", category: "All", listings: [] };
@@ -140,18 +140,148 @@ async function loadModerationQueue() {
   const container = $("moderationQueue");
   const { data, error } = await state.supabase.functions.invoke("admin-listings", { method: "GET" });
   if (error || !data?.listings) {
-    container.innerHTML = '<p class="mutedText">Moderation function is not deployed yet. Deploy supabase/functions/admin-listings to enable this panel.</p>';
+    container.innerHTML = '<p class="mutedText">Admin API is not deployed yet. Deploy supabase/functions/admin-listings to enable this panel.</p>';
     return;
   }
-  if (!data.listings.length) {
-    container.innerHTML = '<p class="mutedText">The moderation queue is clear.</p>';
+  container.innerHTML = data.listings.length ? data.listings.map((item) =>
+    '<div class="moderationRow"><div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.category) + ' · 
+}
+
+async function adminPatch(body) {
+  const { error } = await state.supabase.functions.invoke("admin-listings", { method: "PATCH", body });
+  if (error) { alert("Admin action failed. Check the Edge Function deployment and your admin role."); return false; }
+  return true;
+}
+async function moderate(listingId, status) {
+  const moderationNote = status === "rejected" ? (prompt("Reason for rejection (optional):") || "") : "";
+  if (!await adminPatch({ action: "moderate_listing", listingId, status, moderationNote })) return;
+  await Promise.all([loadModerationQueue(), loadListings()]);
+}
+async function updateReport(reportId, status) {
+  if (!await adminPatch({ action: "update_report", reportId, status })) return;
+  await loadModerationQueue();
+}
+async function updateUser(userId, role, isSuspended) {
+  if (!await adminPatch({ action: "update_user", userId, role, isSuspended })) return;
+  await loadModerationQueue();
+}
+
+async function reportListing(listingId) {
+  if (!state.user) {
+    openModal("authModal");
+    message($("authMessage"), "Sign in before reporting a listing.");
     return;
   }
-  container.innerHTML = data.listings.map((item) =>
-    '<div class="moderationRow"><div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.category) + ' · $' + Number(item.price_cad).toFixed(2) + ' CAD</small></div><div class="moderationActions"><button class="primary" data-approve="' + item.id + '">Approve</button><button class="secondary" data-reject="' + item.id + '">Reject</button></div></div>'
-  ).join("");
+  const reason = prompt("Why are you reporting this listing? (At least 8 characters)");
+  if (!reason) return;
+  const { error } = await state.supabase.from("listing_reports").insert({
+    listing_id: listingId, reporter_id: state.user.id, reason
+  });
+  alert(error ? "Report could not be submitted: " + error.message : "Report submitted. Thanks.");
+}
+
+async function handleAuth(mode) {
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const username = $("authUsername").value.trim();
+  if (!email || !password) return message($("authMessage"), "Enter your email and password.", true);
+  if (password.length < 8) return message($("authMessage"), "Use a password with at least 8 characters.", true);
+  message($("authMessage"), "Working…");
+  const result = mode === "signup"
+    ? await state.supabase.auth.signUp({ email, password, options: { data: { username: username || "Player" }, emailRedirectTo: window.location.origin } })
+    : await state.supabase.auth.signInWithPassword({ email, password });
+  if (result.error) return message($("authMessage"), result.error.message, true);
+  if (mode === "signup" && !result.data.session) {
+    message($("authMessage"), "Account created. Check your email to confirm, then sign in.");
+  } else {
+    message($("authMessage"), "You're signed in.");
+    closeModal("authModal");
+    await updateSession(result.data.user);
+    await loadListings();
+  }
+}
+
+async function createListing(event) {
+  event.preventDefault();
+  if (!state.user) return;
+  const form = event.currentTarget;
+  const submit = $("submitListing");
+  submit.disabled = true;
+  message($("listingMessage"), "Uploading screenshots and submitting…");
+  try {
+    const files = [...$("listingImages").files];
+    if (files.length > 5) throw new Error("Upload a maximum of 5 screenshots.");
+    const screenshotUrls = [];
+    for (const file of files) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        throw new Error("Screenshots must be JPG, PNG or WebP and 5 MB or smaller.");
+      }
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-").slice(-80);
+      const path = state.user.id + "/" + crypto.randomUUID() + "-" + safeName;
+      const { error: uploadError } = await state.supabase.storage.from("listing-images").upload(path, file, { upsert: false, contentType: file.type });
+      if (uploadError) throw uploadError;
+      screenshotUrls.push(state.supabase.storage.from("listing-images").getPublicUrl(path).data.publicUrl);
+    }
+    const payload = {
+      seller_id: state.user.id,
+      title: $("listingTitle").value.trim(),
+      description: $("listingDescription").value.trim(),
+      price_cad: Number($("listingPrice").value),
+      category: $("listingCategory").value,
+      platform: $("listingPlatform").value,
+      access_type: $("listingAccess").value,
+      cosmetic_count: $("listingCosmetics").value ? Number($("listingCosmetics").value) : null,
+      screenshot_urls: screenshotUrls,
+      status: "pending"
+    };
+    const { error } = await state.supabase.from("listings").insert(payload);
+    if (error) throw error;
+    form.reset();
+    message($("listingMessage"), "Submitted for review. It will appear in the public catalogue after approval.");
+    await loadMyListings();
+  } catch (error) {
+    message($("listingMessage"), error.message || "Could not submit listing.", true);
+  } finally {
+    submit.disabled = false;
+  }
+}
+
+function wireEvents() {
+  $("signInOpen")?.addEventListener("click", () => { $("authMode").value = "signin"; $("authUsernameWrap").classList.add("hidden"); $("authSubmit").textContent = "Sign in"; openModal("authModal"); });
+  $("signUpOpen")?.addEventListener("click", () => { $("authMode").value = "signup"; $("authUsernameWrap").classList.remove("hidden"); $("authSubmit").textContent = "Create account"; openModal("authModal"); });
+  $("authClose")?.addEventListener("click", () => closeModal("authModal"));
+  $("authSubmit")?.addEventListener("click", () => handleAuth($("authMode").value));
+  $("signOutButton")?.addEventListener("click", async () => { await state.supabase.auth.signOut(); await updateSession(null); });
+  $("listingForm")?.addEventListener("submit", createListing);
+  $("listingSearch")?.addEventListener("input", renderListings);
+  document.querySelectorAll("[data-cat]").forEach((button) => button.addEventListener("click", () => setCategory(button.dataset.cat)));
+  document.querySelectorAll("[data-filter]").forEach((button) => button.addEventListener("click", () => setCategory(button.dataset.filter)));
+  $("authModal")?.addEventListener("click", (event) => { if (event.target === $("authModal")) closeModal("authModal"); });
+}
+
+wireEvents();
+boot();
+ + Number(item.price_cad).toFixed(2) + ' CAD</small></div><div class="moderationActions"><button class="primary" data-approve="' + item.id + '">Approve</button><button class="secondary" data-reject="' + item.id + '">Reject</button></div></div>'
+  ).join("") : '<p class="mutedText">The moderation queue is clear.</p>';
   container.querySelectorAll("[data-approve]").forEach((button) => button.addEventListener("click", () => moderate(button.dataset.approve, "approved")));
   container.querySelectorAll("[data-reject]").forEach((button) => button.addEventListener("click", () => moderate(button.dataset.reject, "rejected")));
+
+  const reports = $("reportsQueue");
+  reports.innerHTML = data.reports?.length ? data.reports.map((item) =>
+    '<div class="moderationRow"><div><b>' + escapeHtml(item.listings?.title || "Listing report") + '</b><small>' + escapeHtml(item.reason) + '</small></div><div class="moderationActions"><button class="primary" data-resolve="' + item.id + '">Resolve</button><button class="secondary" data-dismiss="' + item.id + '">Dismiss</button></div></div>'
+  ).join("") : '<p class="mutedText">No open reports.</p>';
+  reports.querySelectorAll("[data-resolve]").forEach((button) => button.addEventListener("click", () => updateReport(button.dataset.resolve, "resolved")));
+  reports.querySelectorAll("[data-dismiss]").forEach((button) => button.addEventListener("click", () => updateReport(button.dataset.dismiss, "dismissed")));
+
+  const users = $("usersQueue");
+  users.innerHTML = data.users?.length ? data.users.map((user) =>
+    '<div class="moderationRow"><div><b>' + escapeHtml(user.email || user.username) + '</b><small>' + escapeHtml(user.username) + ' · ' + escapeHtml(user.role) + (user.is_suspended ? ' · suspended' : '') + '</small></div><div class="moderationActions"><button class="secondary" data-role="' + user.id + '" data-next-role="' + (user.role === "admin" ? "member" : "admin") + '">' + (user.role === "admin" ? "Remove admin" : "Make admin") + '</button><button class="secondary" data-suspend="' + user.id + '" data-next-suspended="' + (!user.is_suspended) + '">' + (user.is_suspended ? "Unsuspend" : "Suspend") + '</button></div></div>'
+  ).join("") : '<p class="mutedText">No user records.</p>';
+  users.querySelectorAll("[data-role]").forEach((button) => button.addEventListener("click", () => updateUser(button.dataset.role, button.dataset.nextRole, button.parentElement.querySelector("[data-suspend]")?.dataset.nextSuspended === "true" ? false : false)));
+  users.querySelectorAll("[data-suspend]").forEach((button) => button.addEventListener("click", () => {
+    const row = data.users.find((user) => user.id === button.dataset.suspend);
+    updateUser(row.id, row.role, button.dataset.nextSuspended === "true");
+  }));
 }
 
 async function moderate(listingId, status) {
