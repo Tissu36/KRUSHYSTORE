@@ -143,8 +143,52 @@ async function loadModerationQueue() {
     container.innerHTML = '<p class="mutedText">Admin API is not deployed yet. Deploy supabase/functions/admin-listings to enable this panel.</p>';
     return;
   }
+
   container.innerHTML = data.listings.length ? data.listings.map((item) =>
-    '<div class="moderationRow"><div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.category) + ' · 
+    '<div class="moderationRow"><div><b>' + escapeHtml(item.title) + '</b><small>' +
+    escapeHtml(item.category) + ' · $' + Number(item.price_cad).toFixed(2) +
+    ' CAD</small></div><div class="moderationActions"><button class="primary" data-approve="' +
+    item.id + '">Approve</button><button class="secondary" data-reject="' +
+    item.id + '">Reject</button></div></div>'
+  ).join("") : '<p class="mutedText">The moderation queue is clear.</p>';
+  container.querySelectorAll("[data-approve]").forEach((button) =>
+    button.addEventListener("click", () => moderate(button.dataset.approve, "approved")));
+  container.querySelectorAll("[data-reject]").forEach((button) =>
+    button.addEventListener("click", () => moderate(button.dataset.reject, "rejected")));
+
+  const reports = $("reportsQueue");
+  reports.innerHTML = data.reports?.length ? data.reports.map((item) =>
+    '<div class="moderationRow"><div><b>' + escapeHtml(item.listings?.title || "Listing report") +
+    '</b><small>' + escapeHtml(item.reason) +
+    '</small></div><div class="moderationActions"><button class="primary" data-resolve="' +
+    item.id + '">Resolve</button><button class="secondary" data-dismiss="' +
+    item.id + '">Dismiss</button></div></div>'
+  ).join("") : '<p class="mutedText">No open reports.</p>';
+  reports.querySelectorAll("[data-resolve]").forEach((button) =>
+    button.addEventListener("click", () => updateReport(button.dataset.resolve, "resolved")));
+  reports.querySelectorAll("[data-dismiss]").forEach((button) =>
+    button.addEventListener("click", () => updateReport(button.dataset.dismiss, "dismissed")));
+
+  const users = $("usersQueue");
+  users.innerHTML = data.users?.length ? data.users.map((user) =>
+    '<div class="moderationRow"><div><b>' + escapeHtml(user.email || user.username) +
+    '</b><small>' + escapeHtml(user.username) + ' · ' + escapeHtml(user.role) +
+    (user.is_suspended ? ' · suspended' : '') +
+    '</small></div><div class="moderationActions"><button class="secondary" data-role="' +
+    user.id + '" data-next-role="' + (user.role === "admin" ? "member" : "admin") +
+    '">' + (user.role === "admin" ? "Remove admin" : "Make admin") +
+    '</button><button class="secondary" data-suspend="' + user.id +
+    '" data-next-suspended="' + (!user.is_suspended) + '">' +
+    (user.is_suspended ? "Unsuspend" : "Suspend") + '</button></div></div>'
+  ).join("") : '<p class="mutedText">No user records.</p>';
+  users.querySelectorAll("[data-role]").forEach((button) => button.addEventListener("click", () => {
+    const row = data.users.find((user) => user.id === button.dataset.role);
+    updateUser(row.id, button.dataset.nextRole, row.is_suspended);
+  }));
+  users.querySelectorAll("[data-suspend]").forEach((button) => button.addEventListener("click", () => {
+    const row = data.users.find((user) => user.id === button.dataset.suspend);
+    updateUser(row.id, row.role, button.dataset.nextSuspended === "true");
+  }));
 }
 
 async function adminPatch(body) {
