@@ -63,7 +63,11 @@ begin
   insert into public.profiles (id, username)
   values (
     new.id,
-    coalesce(nullif(left(new.raw_user_meta_data ->> 'username', 24), ''), 'Player')
+    case
+      when char_length(coalesce(new.raw_user_meta_data ->> 'username', '')) between 2 and 24
+        then left(new.raw_user_meta_data ->> 'username', 24)
+      else 'Player'
+    end
   )
   on conflict (id) do nothing;
 
