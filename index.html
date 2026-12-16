@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090910">
-<meta name="description" content="KRUSHYSTORE — Fortnite account marketplace. Browse verified listings and explore Fortnite cosmetics.">
+<meta name="description" content="KRUSHYSTORE — independent marketplace. Browse seller-submitted listings and explore Fortnite cosmetics.">
 <title>KRUSHYSTORE — Fortnite Account Marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +95,7 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 </section>
 <section id="catalogue">
 <div class="sectionHead"><div><div class="eyebrow">THE MARKET</div><h2>Account catalogue</h2><p>Only real listings with seller-provided details belong here.</p></div><input class="search" id="listingSearch" type="search" placeholder="Search account listings…" aria-label="Search account listings"></div>
-<div class="catalogTools"><div class="filters" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Competitive">Competitive</button><button data-filter="OG">OG</button><button data-filter="Stacked">Stacked</button><button data-filter="Rare">Rare</button><button data-filter="Exclusive">Exclusive</button><button data-filter="Starter">Starter</button><button data-filter="NFA">NFA</button></div><span class="resultCount" id="resultCount">0 verified listings</span></div>
+<div class="catalogTools"><div class="filters" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Competitive">Competitive</button><button data-filter="OG">OG</button><button data-filter="Stacked">Stacked</button><button data-filter="Rare">Rare</button><button data-filter="Exclusive">Exclusive</button><button data-filter="Starter">Starter</button><button data-filter="NFA">NFA</button></div><span class="resultCount" id="resultCount">0 approved listings</span></div>
 <div id="listingResults" class="listingResults"><div class="emptyState" id="listingState"><div class="emptyIcon">⌕</div><h3>Loading approved listings…</h3><p>Public listings are loaded from the secure marketplace database.</p></div></div>
 </section>
 <section class="accountPanel hidden" id="accountPanel">
@@ -124,8 +124,8 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 <div class="cosmeticGrid" id="cosmeticGrid"><div class="apiMessage">Search the live cosmetics catalogue to load matching items.</div></div>
 </section>
 <section class="paymentPanel" id="payments">
-<div class="paymentCopy"><div class="eyebrow">SECURE HOSTED CHECKOUT</div><h2>Checkout powered by SellAuth</h2><p>Continue to your configured SellAuth checkout to see the payment methods enabled in that store. PayPal and supported crypto options depend on your SellAuth account configuration.</p><span id="paymentStatus" class="paymentStatus" aria-live="polite">Checking checkout availability…</span></div>
-<div class="paymentAction"><div class="paymentMarks"><span>PayPal*</span><span>Crypto*</span></div><a id="sellauthCheckout" class="primary paymentButton hidden" href="#" target="_blank" rel="noopener noreferrer">Continue to secure checkout ↗</a><small>*Only methods enabled in your SellAuth store will appear.</small></div>
+<div class="paymentCopy"><div class="eyebrow">SECURE HOSTED CHECKOUT</div><h2>Checkout powered by SellAuth</h2><p>Open the configured SellAuth hosted checkout to view payment methods enabled in that store. PayPal and supported crypto options depend on your SellAuth account configuration. This is a standalone store link; marketplace listings are not yet connected to individual orders or automatic delivery.</p><span id="paymentStatus" class="paymentStatus" aria-live="polite">Checking checkout availability…</span></div>
+<div class="paymentAction"><div class="paymentMarks"><span>PayPal*</span><span>Crypto*</span></div><a id="sellauthCheckout" class="primary paymentButton hidden" href="#" target="_blank" rel="noopener noreferrer">Open SellAuth checkout ↗</a><small>*Only methods enabled in your SellAuth store will appear.</small></div>
 </section>
 <section class="infoGrid" id="about">
 <article class="info"><b>Real locker details</b><p>Future listings should show actual cosmetic counts, locker screenshots, platform, access type, price and seller details. Counts must be supplied and checked, not guessed.</p></article>
