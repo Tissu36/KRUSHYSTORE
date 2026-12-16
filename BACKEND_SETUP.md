@@ -4,7 +4,7 @@ This repository's storefront uses Supabase for authentication, PostgreSQL, row-l
 - `GET /api/config`: returns only the Supabase project URL and publishable key.
 - `GET /api/cosmetics?name=...`: proxies the public Fortnite cosmetics search endpoint.
 
-No payment provider is installed or configured in this build.
+SellAuth hosted checkout is included as a server-configured external link. It remains hidden until a real checkout URL is configured.
 
 ## 1. Create a dedicated Supabase project
 
@@ -75,7 +75,13 @@ The Supabase hosted Edge Function runtime supplies project environment variables
 
 This integration uses SellAuth's hosted checkout link, so no SellAuth API key is needed in the browser. Never paste an API key or webhook signing secret into frontend code or GitHub. If you later move to SellAuth's server-side Checkout API, its API key must be stored only as a server-side Vercel environment variable.
 
-## 7. Verify
+## 7. Marketplace terms and seller acknowledgement
+
+The storefront includes a Marketplace Terms & Risk Disclosure. Sellers must tick the acknowledgement before a listing can be submitted. The listing stores the acknowledged terms version and timestamp. This is a record of the seller's acknowledgement, not a guarantee that any transaction is lawful or that KRUSHYSTORE has no legal responsibilities. Have a qualified lawyer review the terms before launch.
+
+The marketplace disclosure explains that external platforms may restrict account transfers, that KRUSHYSTORE cannot guarantee continued access or transferability, and that sellers remain responsible for accurate listings and their own obligations. It does not override platform terms or statutory consumer rights.
+
+## 8. Verify
 
 - Create a regular account and confirm it can submit a listing.
 - Confirm a regular account cannot see unapproved listings or approve its own listing.
@@ -84,10 +90,11 @@ This integration uses SellAuth's hosted checkout link, so no SellAuth API key is
 - Confirm approved listings appear publicly and rejected/pending listings remain private.
 - Confirm a seller can upload only into their own UUID folder in `listing-images`.
 
-## Scope and limitations
+## 9. Scope and limitations
 
 - SellAuth hosted checkout is wired through a server-side Vercel configuration endpoint; it is not active until the owner supplies the shop's hosted checkout URL.
 - Fortnite cosmetics metadata is not proof that a seller owns a cosmetic or account.
 - Account ownership, recovery access, and transferability cannot be verified by the public cosmetics API.
-- The marketplace should not request passwords, recovery codes, or other account credentials from sellers or buyers.
+- Never request or collect passwords, recovery codes, private email access, or other account credentials from sellers or buyers.
+- The disclaimer is not a liability waiver and does not make prohibited transactions permissible.
 - Check Epic Games' current terms before enabling account-transfer listings.
