@@ -290,6 +290,34 @@ async function createListing(event) {
   }
 }
 
+
+async function loadSellAuthCheckout() {
+  const status = $("paymentStatus");
+  const button = $("sellauthCheckout");
+  if (!status || !button) return;
+  try {
+    const response = await fetch("/api/payment-config", {
+      headers: { Accept: "application/json" },
+      cache: "no-store"
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Could not load checkout settings.");
+    if (!data.configured) {
+      status.textContent = data.message || "SellAuth checkout is waiting for setup.";
+      button.classList.add("hidden");
+      return;
+    }
+    const url = new URL(data.checkoutUrl);
+    if (url.protocol !== "https:") throw new Error("Checkout URL must use HTTPS.");
+    button.href = url.toString();
+    button.classList.remove("hidden");
+    status.textContent = "Secure SellAuth checkout is ready.";
+  } catch (error) {
+    status.textContent = error.message || "SellAuth checkout is unavailable.";
+    button.classList.add("hidden");
+  }
+}
+
 function wireEvents() {
   $("signInOpen")?.addEventListener("click", () => { $("authMode").value = "signin"; $("authUsernameWrap").classList.add("hidden"); $("authSubmit").textContent = "Sign in"; openModal("authModal"); });
   $("signUpOpen")?.addEventListener("click", () => { $("authMode").value = "signup"; $("authUsernameWrap").classList.remove("hidden"); $("authSubmit").textContent = "Create account"; openModal("authModal"); });
@@ -304,4 +332,5 @@ function wireEvents() {
 }
 
 wireEvents();
+loadSellAuthCheckout();
 boot();
