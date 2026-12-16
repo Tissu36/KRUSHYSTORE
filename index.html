@@ -3,266 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a10">
+<meta name="theme-color" content="#090910">
+<meta name="description" content="KRUSHYSTORE — Fortnite account marketplace. Browse verified listings and explore Fortnite cosmetics.">
 <title>KRUSHYSTORE — Fortnite Account Marketplace</title>
-<meta name="description" content="Browse the KRUSHYSTORE Fortnite account catalogue. Explore competitive, OG, stacked, rare and starter locker categories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090a10;--panel:#11131d;--panel2:#171a27;--line:#292d3d;--text:#f7f8fc;--muted:#9ba2b6;--purple:#9b70ff;--lime:#b7f36b;--cyan:#75d9ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#38255e55,transparent 34%),radial-gradient(ellipse at 0% 28%,#1b3d4840,transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.wrap{width:min(1220px,calc(100% - 36px));margin:auto}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:1000;letter-spacing:1.5px;font-size:19px}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#5a9eff 60%,var(--lime));display:grid;place-items:center;color:#0b0b12;font-size:17px;box-shadow:0 8px 25px #7656d855}.brand span:last-child em{font-style:normal;color:#b99aff}.nav{display:flex;align-items:center;gap:25px;color:#b8bfd0;font-size:12px;font-weight:750}.nav a:hover{color:white}.nav .cart{border:1px solid #ffffff24;background:#ffffff0a;color:white;border-radius:11px;padding:10px 14px;cursor:pointer}
-.hero{margin:26px 0 20px;min-height:370px;border:1px solid #ffffff18;border-radius:25px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:45px;background:linear-gradient(115deg,#151625 0%,#171728 50%,#182b35 100%);box-shadow:0 25px 70px #0005}.hero:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:3%;top:-25%;background:radial-gradient(circle,#a078ff55, #65d7ff1b 46%,transparent 70%)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#0c111a22);pointer-events:none}.eyebrow{font-size:10px;letter-spacing:2.7px;text-transform:uppercase;font-weight:950;color:#b99aff}.hero h1{font-size:clamp(42px,6vw,72px);line-height:.94;letter-spacing:-3px;margin:17px 0 16px;max-width:650px}.hero h1 span{color:#b99aff}.hero p{max-width:520px;color:#b5bdd0;line-height:1.7;font-size:14px;margin:0 0 23px}.actions{display:flex;gap:11px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:13px 17px;font-weight:900;font-size:12px;cursor:pointer}.primary{background:linear-gradient(115deg,#9a70ff,#5a9eff);color:white;box-shadow:0 10px 26px #7d5ad644}.secondary{background:#ffffff0b;border:1px solid #ffffff25;color:white}.heroVisual{position:relative;z-index:1;min-height:260px;display:grid;place-items:center}.orbit{width:265px;height:265px;border-radius:50%;border:1px solid #ffffff25;box-shadow:0 0 0 25px #ffffff05,0 0 80px #9b70ff22;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff16;border-radius:50%;inset:18px}.orbit:after{inset:42px}.orbCore{width:145px;height:145px;border-radius:38px;transform:rotate(-12deg);background:linear-gradient(145deg,#9c70ff,#5d8dff 55%,#b8f36b);display:grid;place-items:center;box-shadow:0 22px 70px #0008}.orbCore b{font-size:72px;color:#10111a;transform:rotate(12deg);font-weight:1000}.floatTag{position:absolute;padding:9px 12px;border:1px solid #ffffff25;border-radius:10px;background:#101421dd;color:#e8eaff;font-size:10px;font-weight:900;letter-spacing:1px;backdrop-filter:blur(10px)}.tagA{top:24px;left:-6px}.tagB{right:-20px;bottom:34px}.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 44px}.trustItem{padding:16px 18px;border:1px solid #ffffff13;border-radius:14px;background:#11131c}.trustItem b{display:block;font-size:17px}.trustItem small{font-size:10px;color:var(--muted);letter-spacing:.7px}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:36px 0 16px}.sectionHead h2{font-size:27px;letter-spacing:-.8px;margin:7px 0 0}.sectionHead p{font-size:12px;color:var(--muted);margin:6px 0 0}.search{width:min(290px,100%);padding:12px 14px;border-radius:11px;border:1px solid #ffffff20;background:#111520;color:white;outline:none}.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b70ff22}
-.categoryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{position:relative;min-height:135px;text-align:left;border:1px solid #ffffff16;border-radius:16px;padding:18px;background:linear-gradient(145deg,#171a29,#10131d);color:white;cursor:pointer;overflow:hidden;transition:.2s}.category:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-35px;top:-40px;background:var(--glow,#9b70ff);filter:blur(35px);opacity:.2}.category:hover,.category.active{transform:translateY(-3px);border-color:#a786ff99;box-shadow:0 14px 35px #0005}.catIcon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#ffffff10;font-size:16px;margin-bottom:15px}.category strong{display:block;font-size:14px}.category small{display:block;color:#929bb1;font-size:10px;margin-top:5px}.category .arrow{position:absolute;right:16px;bottom:17px;color:#b99aff;font-size:18px}
-.catalogTools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 14px}.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.filters button{white-space:nowrap;border:1px solid #ffffff1b;border-radius:999px;padding:9px 13px;background:#111520;color:#bfc7d8;font-size:10px;font-weight:850;cursor:pointer}.filters button.active{background:linear-gradient(115deg,#895eff,#4e89ed);color:white;border-color:transparent}.resultCount{font-size:10px;color:#8f99ae;white-space:nowrap}
-.listingGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.listing{border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(160deg,#171a28,#10131c);overflow:hidden}.listingTop{height:145px;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,#8e68ff35,transparent 58%),linear-gradient(135deg,#20243a,#121722)}.listingTop:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#11131d,transparent 60%)}.listingSymbol{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#9c70ff,#65a5ff);color:#10121a;font-size:34px;font-weight:1000;box-shadow:0 14px 35px #0007;transform:rotate(-8deg)}.listingLabel{position:absolute;z-index:1;top:12px;left:12px;border:1px solid #ffffff20;background:#0b0d15bb;border-radius:6px;padding:6px 8px;font-size:8px;font-weight:950;letter-spacing:1px;color:#d6c7ff}.listingBody{padding:15px}.listingBody h3{font-size:16px;margin:0 0 6px}.listingBody p{font-size:11px;line-height:1.5;color:#9da7bb;margin:0;min-height:34px}.listingMeta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{font-size:9px;color:#c3cadd;border:1px solid #ffffff17;border-radius:6px;padding:5px 7px;background:#ffffff06}.listingFoot{border-top:1px solid #ffffff12;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.listingFoot strong{font-size:11px;color:#b5f080}.listingFoot button{border:1px solid #ffffff20;background:#ffffff0b;color:white;border-radius:8px;padding:8px 10px;font-size:9px;font-weight:900;cursor:pointer}.listingFoot button:disabled{opacity:.55;cursor:not-allowed}
-.emptyState{grid-column:1/-1;border:1px dashed #ffffff26;border-radius:18px;padding:34px 22px;text-align:center;background:#11131b}.emptyIcon{width:45px;height:45px;border-radius:14px;background:#9b70ff20;color:#c3a8ff;display:grid;place-items:center;margin:0 auto 12px;font-size:20px}.emptyState h3{margin:0 0 8px;font-size:17px}.emptyState p{max-width:530px;margin:0 auto;color:#9da7bb;font-size:11px;line-height:1.6}
-.infoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:35px 0}.info{padding:18px;border:1px solid #ffffff14;border-radius:15px;background:#11131d}.info b{font-size:12px}.info p{font-size:10px;color:#9ba5b9;line-height:1.6;margin:8px 0 0}
-footer{border-top:1px solid #ffffff14;padding:25px 0 38px;margin-top:38px;color:#7f899e;font-size:10px;line-height:1.7}.footerRow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.notice{color:#c7b7ff}
-.drawer{display:none;position:fixed;inset:0;z-index:30;background:#000b;align-items:center;justify-content:center;padding:18px}.drawer.open{display:flex}.dialog{width:min(520px,100%);border:1px solid #ffffff24;border-radius:18px;background:#121522;padding:23px;box-shadow:0 25px 80px #000b}.dialogHead{display:flex;align-items:center;justify-content:space-between}.dialog h3{margin:0;font-size:20px}.x{width:32px;height:32px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff0a;color:white;cursor:pointer}.dialog p{font-size:12px;color:#aab4c8;line-height:1.65}.dialog .primary{width:100%}
-@media(max-width:850px){.categoryGrid{grid-template-columns:repeat(2,1fr)}.listingGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:34px;min-height:340px}.heroVisual{min-height:220px}.orbit{width:220px;height:220px}.orbCore{width:120px;height:120px}}
-@media(max-width:620px){.wrap{width:calc(100% - 24px)}header{height:66px}.brand{font-size:16px}.mark{width:31px;height:31px}.nav{gap:12px;font-size:10px}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.nav .cart{padding:9px 10px}.hero{grid-template-columns:1fr;padding:27px 22px 12px;margin-top:15px;min-height:unset}.hero h1{font-size:48px;letter-spacing:-2px}.hero p{font-size:12px}.heroVisual{min-height:205px;margin-top:8px}.orbit{width:190px;height:190px}.orbCore{width:105px;height:105px}.orbCore b{font-size:55px}.tagA{left:0;top:18px}.tagB{right:0;bottom:15px}.trust{gap:7px;margin-bottom:30px}.trustItem{padding:12px 10px}.trustItem b{font-size:14px}.trustItem small{font-size:8px}.sectionHead{align-items:stretch;flex-direction:column}.sectionHead h2{font-size:24px}.search{width:100%}.categoryGrid{gap:9px}.category{min-height:125px;padding:14px}.listingGrid{grid-template-columns:1fr}.listingTop{height:125px}.catalogTools{align-items:start;flex-direction:column}.infoGrid{grid-template-columns:1fr}.footerRow{display:block}}
-
-/* Dynamic locker previews */
-.listing{cursor:pointer;transition:transform .2s,border-color .2s}.listing:hover{transform:translateY(-3px);border-color:#9b70ff88}
-.previewRow{display:flex;gap:7px;overflow-x:auto;padding:11px 15px 13px;border-top:1px solid #ffffff0d;scrollbar-width:thin;scrollbar-color:#65518f transparent}
-.previewItem{flex:0 0 48px;width:48px;height:48px;border-radius:9px;background:#090d17;border:1px solid #ffffff16;overflow:hidden;display:grid;place-items:center}
-.previewItem img{width:100%;height:100%;object-fit:contain;padding:3px}
-.previewItem span{font-size:8px;color:#c9cde0;text-align:center;padding:3px}
-.demoFlag{position:absolute;z-index:2;right:11px;top:12px;background:#f1c56b;color:#211708;border-radius:6px;padding:5px 7px;font-size:8px;font-weight:1000;letter-spacing:.8px}
-.modalOverlay{display:none;position:fixed;inset:0;z-index:50;background:#05060be8;align-items:center;justify-content:center;padding:14px}
-.modalOverlay.open{display:flex}
-.detailModal{width:min(850px,100%);max-height:92vh;overflow:auto;border:1px solid #ffffff24;border-radius:20px;background:#111522;box-shadow:0 25px 90px #000b}
-.detailHeader{position:sticky;top:0;z-index:3;background:#111522ed;backdrop-filter:blur(12px);padding:16px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13}
-.detailHeader h2{margin:0;font-size:18px}.detailContent{padding:18px}
-.detailHero{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center}
-.featuredRender{height:190px;border-radius:14px;background:radial-gradient(circle,#8d67ff40,transparent 65%),#171b2b;display:grid;place-items:center;overflow:hidden}
-.featuredRender img{width:100%;height:100%;object-fit:contain;padding:10px}
-.detailStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.detailStat{border:1px solid #ffffff15;border-radius:10px;padding:10px;background:#ffffff05}
-.detailStat b{display:block;font-size:16px}.detailStat small{font-size:8px;color:#9ba5b9;text-transform:uppercase;letter-spacing:.8px}
-.itemGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:12px}
-.lockerItem{min-width:0;border:1px solid #ffffff15;border-radius:10px;background:#171b29;overflow:hidden}
-.lockerItem .itemArt{height:86px;display:grid;place-items:center;background:radial-gradient(circle,#6d5ba522,transparent 70%),#0d111c}
-.lockerItem img{width:100%;height:100%;object-fit:contain;padding:5px}
-.lockerItem .itemName{font-size:9px;color:#dce1ee;padding:7px;line-height:1.35;min-height:34px}
-.apiStatus{font-size:10px;color:#9ba5b9;margin-top:8px}
-@media(max-width:600px){.detailHero{grid-template-columns:1fr}.featuredRender{height:155px}.itemGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.detailStats{grid-template-columns:repeat(2,1fr)}}
-
-/* KRUSHYSTORE visual refresh */
-:root{--bg:#08070d;--panel:#15101a;--panel2:#201522;--line:#493044;--text:#fff8fc;--muted:#c1aebb;--purple:#ff4fa3;--lime:#ff9bc9;--cyan:#ffb5d9}
-body{background:radial-gradient(ellipse at 78% 2%,#e72c8750,transparent 32%),radial-gradient(ellipse at 2% 35%,#8e235233,transparent 30%),#08070d}
-header{height:86px;border-bottom-color:#ff8ac31f}.brand{font-size:20px;letter-spacing:2px}.brand span:last-child em{color:#ff79b9}
-.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ffb0d3,#e82b83 60%,#721544);box-shadow:0 8px 28px #f32e8a66;overflow:hidden;border:1px solid #ffc3df66}.mark img{width:100%;height:100%;object-fit:cover;display:block}
-.hero{min-height:410px;border-color:#ff8ac333;background:linear-gradient(118deg,#1a101b,#241321 54%,#31152a);box-shadow:0 28px 90px #0008,0 0 65px #f52b8510}
-.hero:before{background:radial-gradient(circle,#ff4fa355,#f65caa22 48%,transparent 70%)}.eyebrow{color:#ff8fc2}.hero h1 span{color:#ff76b8}
-.primary{background:linear-gradient(115deg,#ff4fa3,#d92b78);box-shadow:0 10px 30px #f0449255}.secondary{border-color:#ff8ac344}
-.orbit{border-color:#ffb0d944;box-shadow:0 0 0 25px #ff7eb30a,0 0 90px #ff4fa322}.orbit:before,.orbit:after{border-color:#ffb0d933}
-.orbCore{background:linear-gradient(145deg,#ff9bc9,#ed3f91 55%,#8d174f);box-shadow:0 22px 70px #e72c8755}.orbCore b{color:#fff4fa}
-.floatTag{border-color:#ff9bc944;background:#190d18ed}
-.trustItem,.category,.listing,.info{border-color:#ffffff17;background:linear-gradient(145deg,#17101b,#100d15)}
-.category{--glow:#ff4fa3!important}.category:hover,.category.active{border-color:#ff6aaa;box-shadow:0 12px 35px #ed3a8a22}
-.listing:hover{border-color:#ff75b6;box-shadow:0 18px 40px #0006,0 0 30px #ed3a8a15}
-.listingTop{background:radial-gradient(circle at 50% 40%,#fa4d9b33,transparent 60%),linear-gradient(135deg,#241323,#11101a)}
-.listingSymbol{background:linear-gradient(135deg,#ff91c5,#dc2a7a);color:white}.listingLabel,.chip{border-color:#ff8dc344}
-.listingFoot strong{color:#ff91c5}.listingFoot button{background:#ed3c8d;color:white;border:0;border-radius:8px;padding:9px 12px;font-weight:850}
-.demoFlag{background:#ff9ac8;color:#3a0922}.previewItem{border-color:#ff9ac833}
-.search{border-color:#ff8ac344;background:#130e17;color:white}.filters button{border-color:#ff8ac333}
-.filters button.active{background:#e83a88;border-color:#e83a88;color:white}
-.detailModal{border-color:#ff8ac344;background:#160f19}.detailHeader{background:#160f19ed}
-.featuredRender{background:radial-gradient(circle,#e83a8840,transparent 65%),#201321}
-.lockerItem{border-color:#ff8ac333;background:#1b1220}.lockerItem .itemArt{background:radial-gradient(circle,#e83a8822,transparent 70%),#120e17}
-.x{color:white;border:1px solid #ff8ac344;background:#291523;border-radius:9px}
-.priceNote{color:#ff9ac8;font-size:10px;font-weight:850;letter-spacing:.6px;text-transform:uppercase}
-.priceValue{font-size:22px!important;color:#fff!important}
-@media(max-width:700px){.brand{font-size:17px}.mark{width:42px;height:42px}}
-
-
-/* Full-screen product detail experience */\n.modalOverlay{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:rgba(3,2,7,.97)!important;backdrop-filter:blur(18px)}\n.modalOverlay.open{display:flex}\n.modalOverlay .detailModal{width:100vw!important;height:100dvh!important;max-height:100dvh!important;max-width:none!important;border:0!important;border-radius:0!important;}
-.detailOverlay{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:rgba(3,2,7,.94)!important;backdrop-filter:blur(18px)}
-.detailModal{width:100%!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;overflow-y:auto!important;background:linear-gradient(180deg,#120b14,#09080e)!important;box-shadow:none!important}
-.detailHeader{position:sticky;top:0;padding:15px clamp(16px,4vw,54px)!important;background:#100a13f2!important;border-bottom:1px solid #ff7db52b!important}
-.detailHeader h2{font-size:clamp(18px,2vw,26px)!important}
-.detailContent{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,38px)!important}
-.detailHero{grid-template-columns:minmax(220px,380px) 1fr!important;gap:clamp(22px,4vw,54px)!important;align-items:center!important;padding:clamp(16px,3vw,34px);border:1px solid #ff82bd35;border-radius:22px;background:radial-gradient(circle at 15% 35%,#f23d9226,transparent 40%),linear-gradient(135deg,#1c111e,#100c15)}
-.featuredRender{height:clamp(240px,34vw,430px)!important;border:1px solid #ff8ac333;background:radial-gradient(circle,#f34a9c35,transparent 65%),#1b101c!important}
-.detailHero h2{font-size:clamp(28px,4vw,48px)!important;line-height:1.05}
-.detailHero p{font-size:14px!important;max-width:650px}
-.detailStats{gap:10px!important;margin:22px 0!important}
-.detailStat{padding:14px!important;border-color:#ff8ac333!important;background:#ff8ac30a!important}
-.detailStat b{font-size:clamp(16px,2vw,23px)!important}
-.detailStat small{font-size:10px!important}
-.detailHero.ogTheme{border-color:#d5ad48;background:radial-gradient(circle at 15% 35%,#d7ad3a2b,transparent 42%),linear-gradient(135deg,#17150e,#0b0a08)}.detailHero.ogTheme .featuredRender{border-color:#c9a33d;background:radial-gradient(circle,#d5ad4838,transparent 65%),#15120b!important}.detailHero.ogTheme .eyebrow{color:#e5c46b}.passBanner{margin:22px 0 10px;padding:15px 17px;border:1px solid #d5ad4866;border-radius:13px;background:linear-gradient(110deg,#2b2412,#15110a);color:#f5e6b5}.passBanner b{display:block;font-size:14px}.passBanner span{display:block;margin-top:5px;color:#c9bb91;font-size:11px;line-height:1.5}.passGroup{margin:18px 0 24px}.passGroupHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;padding:11px 13px;border:1px solid #ff8ac333;border-radius:10px;background:#ff8ac30b}.passGroupHead b{font-size:13px;color:#ffe4f1}.passGroupHead span{font-size:10px;color:#cba9bb}.buyPanel{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;padding:16px;border:1px solid #ff8ac344;border-radius:16px;background:#ff8ac30c}
-.buyPrice{font-size:clamp(26px,3vw,36px);font-weight:950;color:#fff}
-.buyNow{border:0;border-radius:11px;padding:15px 28px;background:linear-gradient(110deg,#ff58a5,#c91d70);color:#fff;font-weight:950;font-size:14px;letter-spacing:.5px;box-shadow:0 10px 28px #f33b9140;cursor:pointer}
-.buyNow:active{transform:scale(.98)}
-.buyNote{font-size:11px;color:#d4a9bf;flex-basis:100%}
-.lockerSection{margin-top:34px}
-.lockerSection .sectionHead{margin:0 0 16px!important}
-.itemGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important}
-.lockerItem{border-color:#ff8ac333!important;background:linear-gradient(145deg,#1b1220,#100d15)!important}
-.lockerItem .itemArt{height:clamp(100px,13vw,155px)!important;background:radial-gradient(circle,#ed3c8b25,transparent 70%),#120d17!important}
-.lockerItem .itemName{font-size:12px!important;min-height:44px!important;padding:9px!important}
-.itemType{display:block;padding:0 9px 9px;color:#ff9bc9;font-size:9px;text-transform:uppercase;letter-spacing:.8px;font-weight:800}
-@media(max-width:700px){.detailHero{grid-template-columns:1fr!important}.featuredRender{height:260px!important}.itemGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.detailStats{grid-template-columns:repeat(2,1fr)!important}.buyNow{width:100%}.detailContent{padding:14px!important}}
-
-
-/* Full account detail is a replacement page, never a popup overlay */
-.detailPage{min-height:100dvh;width:100%;background:#080910;color:#f7f4fb}.detailPage[hidden]{display:none!important}.detailPageHeader{height:66px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff18;background:#0c0d16}.detailPageHeader>span{font-weight:1000;letter-spacing:1.5px}.detailPageHeader em{font-style:normal;color:#ff4fa3}.backStore{border:1px solid #ffffff25;background:#ffffff0b;color:#fff;border-radius:10px;padding:11px 15px;font-size:11px;font-weight:850;letter-spacing:.7px;cursor:pointer}.detailPageContent{width:min(1320px,100%);margin:0 auto;padding:clamp(16px,3vw,34px)!important}.detailPage .detailHero{grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:clamp(18px,3vw,36px)}.detailPage .featuredRender{height:clamp(230px,30vw,390px)}.detailPage .itemGrid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.detailPage .lockerItem .itemArt{height:clamp(110px,13vw,170px)}@media(max-width:650px){.detailPage .detailHero{grid-template-columns:1fr!important}.detailPage .featuredRender{height:290px!important}.detailPage .itemGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.detailPage .lockerItem .itemArt{height:125px}}
-
-.inventoryCountOnly{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px dashed #ff8ac333;border-radius:12px;background:#ff8ac308}.inventoryCountOnly b{font-size:28px;color:#ff9ac8}.inventoryCountOnly span{font-size:10px;color:#c9b8c4;text-transform:uppercase;letter-spacing:.7px}.artFallback{display:block;width:100%;height:100%;min-height:48px;background:radial-gradient(circle at 35% 30%,#ff8ac344,transparent 42%),linear-gradient(135deg,#2b1728,#100d15);position:relative}.artFallback:after{content:"FORTNITE";font-size:7px;font-weight:900;letter-spacing:1px;color:#ffb8d7;position:absolute;inset:0;display:grid;place-items:center;opacity:.8}.cosmeticCard{position:relative;overflow:hidden}.cosmeticCard>img,.cosmeticCard>.artFallback{display:block;width:100%;height:100%;min-height:76px;object-fit:contain}.cosmeticCard>span:last-child{display:block}
+:root{color-scheme:dark;--bg:#090910;--panel:#11111b;--panel2:#171725;--line:#29293b;--text:#f7f7fc;--muted:#9898ae;--purple:#9b70ff;--blue:#6f9dff;--lime:#b8f36c;--gold:#f1c56b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#593a9230,transparent 38%),radial-gradient(ellipse at 0 36%,#164c5a20,transparent 32%),var(--bg);color:var(--text);font-family:"DM Sans",Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{color:inherit}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-weight:1000;letter-spacing:1.35px;font-size:18px}.mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--purple),#5a9eff 60%,var(--lime));display:grid;place-items:center;color:#0b0b12;font-size:19px;font-weight:1000;box-shadow:0 8px 25px #7656d855}.brand em{font-style:normal;color:#b99aff}.nav{display:flex;align-items:center;gap:25px;color:#b8bfd0;font-size:12px;font-weight:800}.nav a:hover{color:#fff}.nav .navCta{padding:10px 15px;border:1px solid #ffffff24;background:#ffffff0a;border-radius:10px;color:white}
+.hero{margin:28px 0 18px;min-height:355px;border:1px solid #ffffff18;border-radius:25px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:45px;background:linear-gradient(115deg,#171625 0%,#19182b 52%,#142a35 100%);box-shadow:0 25px 70px #0005}.hero:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;right:3%;top:-25%;background:radial-gradient(circle,#a078ff55,#65d7ff1b 46%,transparent 70%)}.heroCopy,.heroVisual{position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:2.6px;text-transform:uppercase;font-weight:900;color:#b99aff}.hero h1{font-size:clamp(42px,6vw,70px);line-height:.95;letter-spacing:-3px;margin:17px 0 15px;max-width:650px}.hero h1 span{color:#b99aff}.hero p{max-width:510px;color:#b5bdd0;line-height:1.75;font-size:13px;margin:0 0 23px}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:13px 17px;font-weight:900;font-size:12px;cursor:pointer;transition:transform .18s,filter .18s}.primary{background:linear-gradient(115deg,#9a70ff,#5a9eff);color:white;box-shadow:0 10px 26px #7d5ad644}.secondary{background:#ffffff0b;border:1px solid #ffffff25;color:white}.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.1)}.heroVisual{min-height:250px;display:grid;place-items:center}.orbit{width:255px;height:255px;border-radius:50%;border:1px solid #ffffff25;box-shadow:0 0 0 24px #ffffff05,0 0 80px #9b70ff22;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff16;border-radius:50%;inset:18px}.orbit:after{inset:42px}.orbCore{width:140px;height:140px;border-radius:38px;transform:rotate(-12deg);background:linear-gradient(145deg,#9c70ff,#5d8dff 55%,#b8f36b);display:grid;place-items:center;box-shadow:0 22px 70px #0008}.orbCore b{font-size:70px;color:#10111a;transform:rotate(12deg);font-weight:1000}.floatTag{position:absolute;padding:9px 12px;border:1px solid #ffffff25;border-radius:10px;background:#101421dd;color:#e8eaff;font-size:9px;font-weight:900;letter-spacing:1px;backdrop-filter:blur(10px)}.tagA{top:22px;left:-8px}.tagB{right:-16px;bottom:30px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 42px}.trustItem{padding:15px 18px;border:1px solid #ffffff13;border-radius:14px;background:#11131c}.trustItem b{display:block;font-size:15px}.trustItem small{font-size:9px;color:var(--muted);letter-spacing:.7px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:38px 0 17px}.sectionHead h2{font-size:27px;letter-spacing:-.8px;margin:7px 0 0}.sectionHead p{font-size:12px;color:var(--muted);margin:6px 0 0}.categoryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{position:relative;min-height:122px;text-align:left;border:1px solid #ffffff16;border-radius:15px;padding:16px;background:linear-gradient(145deg,#171a29,#10131d);color:white;cursor:pointer;overflow:hidden;transition:.2s}.category:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-35px;top:-40px;background:var(--glow,#9b70ff);filter:blur(35px);opacity:.2}.category:hover,.category.active{transform:translateY(-3px);border-color:#a786ff99;box-shadow:0 14px 35px #0005}.catIcon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:#ffffff10;font-size:15px;margin-bottom:12px}.category strong{display:block;font-size:13px}.category small{display:block;color:#929bb1;font-size:9px;margin-top:4px}.category .arrow{position:absolute;right:15px;bottom:14px;color:#b99aff;font-size:17px}
+.catalogTools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 14px}.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px}.filters button{white-space:nowrap;border:1px solid #ffffff1b;border-radius:999px;padding:8px 12px;background:#111520;color:#bfc7d8;font-size:10px;font-weight:850;cursor:pointer}.filters button.active{background:linear-gradient(115deg,#895eff,#4e89ed);color:white;border-color:transparent}.resultCount{font-size:10px;color:#8f99ae;white-space:nowrap}.search{width:min(300px,100%);padding:12px 14px;border-radius:11px;border:1px solid #ffffff20;background:#111520;color:white;outline:none}.search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b70ff22}
+.emptyState{border:1px dashed #ffffff26;border-radius:18px;padding:36px 22px;text-align:center;background:#11131b}.emptyIcon{width:45px;height:45px;border-radius:14px;background:#9b70ff20;color:#c3a8ff;display:grid;place-items:center;margin:0 auto 12px;font-size:20px}.emptyState h3{margin:0 0 8px;font-size:17px}.emptyState p{max-width:550px;margin:0 auto;color:#9da7bb;font-size:11px;line-height:1.7}
+.cosmeticsPanel{margin-top:42px;padding:22px;border:1px solid #ffffff16;border-radius:19px;background:linear-gradient(145deg,#141421,#0f111a)}.cosmeticsTop{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.cosmeticsTop h2{margin:6px 0 0;font-size:24px;letter-spacing:-.7px}.cosmeticsTop p{margin:5px 0 0;color:var(--muted);font-size:11px}.apiPill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffff18;border-radius:99px;color:#bfc6d8;font-size:9px;font-weight:800}.apiDot{width:7px;height:7px;border-radius:50%;background:#8b8b9e}.apiDot.ok{background:#a8e86a;box-shadow:0 0 10px #a8e86a88}.apiDot.bad{background:#ff7777}.cosmeticSearchRow{display:flex;gap:9px;margin:18px 0 14px}.cosmeticSearchRow input{flex:1;min-width:0}.cosmeticGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cosmeticCard{min-width:0;border:1px solid #ffffff15;border-radius:12px;background:#0c0f18;overflow:hidden;cursor:pointer;transition:.18s}.cosmeticCard:hover{transform:translateY(-3px);border-color:#a786ff88}.cosmeticArt{height:118px;display:grid;place-items:center;background:radial-gradient(circle,#6d5ba533,transparent 70%),linear-gradient(145deg,#191d2c,#10131d);overflow:hidden}.cosmeticArt img{width:100%;height:100%;object-fit:contain;padding:8px}.cosmeticArt .fallback{font-size:30px;color:#9b70ff}.cosmeticInfo{padding:9px}.cosmeticInfo b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cosmeticInfo small{display:block;color:#9ba5b9;font-size:8px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apiMessage{padding:24px;text-align:center;color:#aab3c7;font-size:11px;line-height:1.7;border:1px dashed #ffffff20;border-radius:12px;grid-column:1/-1}
+.infoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0}.info{padding:17px;border:1px solid #ffffff14;border-radius:14px;background:#11131d}.info b{font-size:11px}.info p{font-size:10px;color:#9ba5b9;line-height:1.65;margin:8px 0 0}
+footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:#7f899e;font-size:10px;line-height:1.7}.footerRow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.notice{color:#c7b7ff}
+.modalOverlay{display:none;position:fixed;inset:0;z-index:50;background:#05060be8;align-items:center;justify-content:center;padding:14px}.modalOverlay.open{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;border:1px solid #ffffff24;border-radius:18px;background:#121522;padding:20px;box-shadow:0 25px 80px #000b}.modalHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.modalHead h3{margin:0;font-size:18px}.close{width:32px;height:32px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff0a;color:white;cursor:pointer}.modalArt{height:220px;margin:15px 0;border-radius:13px;background:radial-gradient(circle,#8d67ff40,transparent 65%),#171b2b;display:grid;place-items:center}.modalArt img{width:100%;height:100%;object-fit:contain;padding:12px}.modal p{font-size:11px;color:#aab4c8;line-height:1.65}.modalMeta{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:9px;color:#c3cadd;border:1px solid #ffffff17;border-radius:6px;padding:5px 7px;background:#ffffff06}
+@media(max-width:850px){.categoryGrid{grid-template-columns:repeat(2,1fr)}.cosmeticGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:34px;min-height:330px}.orbit{width:220px;height:220px}.orbCore{width:120px;height:120px}}
+@media(max-width:620px){.wrap{width:calc(100% - 24px)}header{height:66px}.brand{font-size:15px}.mark{width:32px;height:32px}.nav{gap:12px;font-size:10px}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.nav .navCta{padding:9px 10px}.hero{grid-template-columns:1fr;padding:26px 21px 12px;margin-top:15px;min-height:unset}.hero h1{font-size:47px;letter-spacing:-2px}.hero p{font-size:12px}.heroVisual{min-height:195px;margin-top:8px}.orbit{width:185px;height:185px}.orbCore{width:102px;height:102px}.orbCore b{font-size:53px}.tagA{left:0;top:14px}.tagB{right:0;bottom:12px}.trust{gap:7px;margin-bottom:29px}.trustItem{padding:12px 9px}.trustItem b{font-size:13px}.trustItem small{font-size:7px}.sectionHead{align-items:stretch;flex-direction:column}.sectionHead h2{font-size:24px}.search{width:100%}.categoryGrid{gap:8px}.category{min-height:116px;padding:13px}.catalogTools{align-items:stretch;flex-direction:column}.cosmeticsPanel{padding:15px}.cosmeticGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cosmeticArt{height:130px}.cosmeticSearchRow{flex-direction:column}.infoGrid{grid-template-columns:1fr}.footerRow{display:block}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
-<style>
-.artFallback{width:100%;height:100%;min-height:105px;display:grid;place-items:center;text-align:center;font-size:9px;font-weight:900;letter-spacing:1px;color:#ff9ac8;background:radial-gradient(circle,#ff4fa326,transparent 65%),linear-gradient(135deg,#251322,#110b14)}
-.accountProduct{overflow:hidden;cursor:pointer;border-color:#ff8ac333!important;box-shadow:0 18px 55px #0007}
-.accountCover{height:270px;position:relative;background:radial-gradient(circle at 50% 45%,#ff4fa355,transparent 55%),linear-gradient(135deg,#251223,#100b13);display:grid;place-items:center}
-.accountArtHero{width:230px;height:230px;display:grid;place-items:center;filter:drop-shadow(0 25px 35px #000b)}
-.accountArtHero img{width:100%;height:100%;object-fit:contain}
-.accountArtHero .artFallback{font-size:10px}
-.testBadge,.pendingBadge{position:absolute;top:14px;padding:7px 9px;border-radius:7px;font-size:8px;font-weight:1000;letter-spacing:1px}
-.testBadge{left:14px;background:#ff9ac8;color:#3a0922}.pendingBadge{right:14px;background:#17121a;color:#ffb7d5;border:1px solid #ff8ac344}
-.accountBody{padding:19px}.accountEyebrow{font-size:8px;letter-spacing:2px;font-weight:1000;color:#ff8fc2}.accountBody h3{font-size:23px;margin:7px 0}.accountBody p{font-size:11px;color:#b9adbb;line-height:1.6;margin:0}.accountStats{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:17px 0}.accountStats div{border:1px solid #ff8ac31f;background:#ff8ac308;border-radius:9px;padding:9px}.accountStats b{display:block;font-size:14px}.accountStats span{display:block;font-size:7px;color:#9f91a1;margin-top:3px;text-transform:uppercase}.miniCosmetics{display:flex;gap:7px;overflow:hidden;padding:1px 0 15px}.cosmeticCard{min-width:118px;border:1px solid #ff8ac31f;border-radius:11px;background:#17101b;overflow:hidden}.miniCosmetics .cosmeticCard{min-width:70px;width:70px}.cosmeticCard img{width:100%;height:105px;object-fit:contain;padding:7px;background:radial-gradient(circle,#e83a8822,transparent 70%),#0f0b14}.miniCosmetics .cosmeticCard img{height:70px}.cosmeticCard span{display:block;font-size:9px;line-height:1.3;color:#ddd1dc;padding:8px;min-height:31px}.miniCosmetics .cosmeticCard span{display:none}.artFallback{display:grid;place-items:center;height:100%;min-height:105px;color:#7e7180;font-size:8px;text-align:center;letter-spacing:1px}.accountBottom{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #ffffff12;padding-top:14px}.accountBottom span{font-size:9px;color:#8f8491}.viewAccount{border:0;background:linear-gradient(110deg,#ff58a5,#d92b78);color:white;border-radius:9px;padding:10px 14px;font-size:10px;font-weight:950}.visualLockerSection{margin-top:30px}.visualSectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:12px}.visualSectionHead h2{margin:5px 0 0;font-size:22px}.visualSectionHead>span{font-size:10px;color:#a795a5}.visualGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:9px}.featuredGrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.visualGrid .cosmeticCard:hover{transform:translateY(-2px);border-color:#ff79b9}.accountDetailHero{border-color:#ff8ac344!important}.accountFeatured{background:radial-gradient(circle,#f34a9c45,transparent 65%),#1b101c!important}.accountFeatured img{max-height:100%;filter:drop-shadow(0 25px 35px #000b)}.detailHero h1{font-size:clamp(30px,5vw,56px);margin:8px 0 12px;letter-spacing:-2px}.priceLine{margin-top:16px;display:flex;align-items:end;justify-content:space-between;max-width:400px}.priceLine span{font-size:8px;color:#9c8997;letter-spacing:1px}.priceLine b{font-size:26px;color:#ff91c5}.detailNotice{margin:18px 0;border-color:#ff8ac333!important}.featuredStrip{margin-top:28px}.detailFootnote{font-size:9px;color:#807481;line-height:1.6;margin:28px 0}.artMissing{opacity:.7}
-@media(max-width:850px){.accountStats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.accountCover{height:235px}.accountArtHero{width:190px;height:190px}.accountStats{grid-template-columns:repeat(2,1fr)}.visualGrid,.featuredGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cosmeticCard{min-width:0}.cosmeticCard img{height:125px}.accountBottom{align-items:stretch;flex-direction:column}.viewAccount{width:100%}}
-
-/* Fix cosmetic card sizing on mobile and desktop: prevent grid stretch from creating huge empty panels. */
-.visualGrid{align-items:start!important}
-.cosmeticCard{height:160px!important;min-height:160px!important;align-self:start!important}
-.cosmeticCard>img,.cosmeticCard>.artFallback{height:125px!important;min-height:125px!important;object-fit:contain!important}
-.cosmeticCard>span:last-child{display:block!important;height:35px;overflow:hidden;padding:7px 8px!important;font-size:9px!important;line-height:1.25!important}
-@media(max-width:600px){.cosmeticCard{height:160px!important;min-height:160px!important}.cosmeticCard>img,.cosmeticCard>.artFallback{height:125px!important;min-height:125px!important}}
-</style></head>
+</head>
 <body>
-<div class="wrap">
+<div class="wrap" id="store">
 <header>
-<a class="brand" href="#"><span class="mark"><img id="brandSkin" alt="Pink Ghoul Trooper — Pink style" src="https://fortnite-api.com/images/cosmetics/br/cid_029_athena_commando_f_halloween/variants/material/mat3.png" style="width:100%;height:100%;object-fit:contain;border-radius:10px" /></span><span>KRUSHY<em>STORE</em></span></a>
-<nav class="nav"><a href="#categories">CATEGORIES</a><a href="#catalogue">MARKET</a><a href="#about">ABOUT</a><button class="cart" id="cartBtn">Cart <span id="cartCount">0</span></button></nav>
+<a class="brand" href="#" aria-label="KRUSHYSTORE home"><span class="mark">K</span><span>KRUSHY<em>STORE</em></span></a>
+<nav class="nav" aria-label="Main navigation"><a href="#categories">Categories</a><a href="#catalogue">Marketplace</a><a href="#cosmetics">Cosmetics API</a><a class="navCta" href="#catalogue">Browse store ↗</a></nav>
 </header>
 <main>
 <section class="hero">
-<div>
-<div class="eyebrow">THE FORTNITE ACCOUNT MARKETPLACE</div>
-<h1>Find your next<br><span>locker.</span></h1>
-<p>Explore the KRUSHYSTORE catalogue by account style — competitive, OG, stacked, rare, exclusive and starter. Every listing should show its actual locker details before it is offered.</p>
-<div class="actions"><button class="primary" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Explore marketplace ↘</button><button class="secondary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse categories</button></div>
-</div>
-<div class="heroVisual"><div class="orbit"><div class="orbCore"><b>KS</b></div><span class="floatTag tagA">LOCKER COLLECTIONS</span><span class="floatTag tagB">KRUSHYSTORE • MARKET</span></div></div>
+<div class="heroCopy"><div class="eyebrow">THE NEXT DROP STARTS HERE</div><h1>Find your next <span>locker.</span></h1><p>Explore the KRUSHYSTORE marketplace concept and browse Fortnite cosmetics using live game data. Account listings will only appear when real stock and seller details are added.</p><div class="actions"><a class="primary" href="#catalogue">Explore marketplace ↗</a><a class="secondary" href="#cosmetics">Explore cosmetics</a></div></div>
+<div class="heroVisual" aria-hidden="true"><div class="orbit"><div class="orbCore"><b>K</b></div><span class="floatTag tagA">KRUSHYSTORE</span><span class="floatTag tagB">LOCKER CULTURE ✦</span></div></div>
 </section>
-<div class="trust">
-<div class="trustItem"><b>0 verified accounts</b><small>REAL STOCK ONLY</small></div>
-<div class="trustItem"><b>Clear details</b><small>LOCKER INFO BEFORE LISTING</small></div>
-<div class="trustItem"><b>Mobile-first</b><small>BUILT FOR PHONE & DESKTOP</small></div>
-</div>
+<div class="trust"><div class="trustItem"><b>Real data</b><small>LIVE COSMETICS API</small></div><div class="trustItem"><b>No fake stock</b><small>LISTINGS REQUIRE REAL DETAILS</small></div><div class="trustItem"><b>Mobile ready</b><small>RESPONSIVE ON EVERY SCREEN</small></div></div>
 <section id="categories">
-<div class="sectionHead"><div><div class="eyebrow">PICK YOUR STYLE</div><h2>Browse categories</h2><p>Choose the type of account you're looking for.</p></div></div>
-<div class="categoryGrid" id="categoryGrid">
+<div class="sectionHead"><div><div class="eyebrow">PICK YOUR STYLE</div><h2>Browse categories</h2><p>Choose the kind of locker you're looking for.</p></div></div>
+<div class="categoryGrid">
+<button class="category active" data-cat="All" style="--glow:#9b70ff"><span class="catIcon">⌕</span><strong>All accounts</strong><small>View every listing</small><span class="arrow">↗</span></button>
 <button class="category" data-cat="Competitive" style="--glow:#9b70ff"><span class="catIcon">⚡</span><strong>Competitive</strong><small>Comp-style lockers</small><span class="arrow">↗</span></button>
 <button class="category" data-cat="OG" style="--glow:#f2c66d"><span class="catIcon">★</span><strong>OG</strong><small>Chapter 1-era favourites</small><span class="arrow">↗</span></button>
 <button class="category" data-cat="Stacked" style="--glow:#72caff"><span class="catIcon">▦</span><strong>Stacked</strong><small>Large cosmetic collections</small><span class="arrow">↗</span></button>
 <button class="category" data-cat="Rare" style="--glow:#f17caa"><span class="catIcon">◇</span><strong>Rare</strong><small>Collector-style lockers</small><span class="arrow">↗</span></button>
 <button class="category" data-cat="Exclusive" style="--glow:#b7f36b"><span class="catIcon">✦</span><strong>Exclusive</strong><small>Promotional cosmetics</small><span class="arrow">↗</span></button>
 <button class="category" data-cat="Starter" style="--glow:#7bd5bb"><span class="catIcon">＋</span><strong>Starter</strong><small>Entry-level collections</small><span class="arrow">↗</span></button>
-<button class="category" data-cat="NFA" style="--glow:#c38aff"><span class="catIcon">◈</span><strong>NFA</strong><small>Access type label, not a skin tier</small><span class="arrow">↗</span></button>
-<button class="category active" data-cat="All" style="--glow:#9b70ff"><span class="catIcon">⌕</span><strong>All accounts</strong><small>View the full catalogue</small><span class="arrow">↗</span></button>
+<button class="category" data-cat="NFA" style="--glow:#c38aff"><span class="catIcon">◈</span><strong>NFA</strong><small>Access label, not a skin tier</small><span class="arrow">↗</span></button>
 </div>
 </section>
 <section id="catalogue">
-<div class="sectionHead"><div><div class="eyebrow">THE MARKET</div><h2>Account catalogue</h2><p>Only verified account listings will appear here. Categories are ready for your stock.</p></div><input class="search" id="search" type="search" placeholder="Search categories…" aria-label="Search accounts"></div>
-<div class="catalogTools"><div class="filters" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Competitive">Competitive</button><button data-filter="OG">OG</button><button data-filter="Stacked">Stacked</button><button data-filter="Rare">Rare</button><button data-filter="Exclusive">Exclusive</button><button data-filter="Starter">Starter</button><button data-filter="NFA">NFA</button></div><span class="resultCount" id="resultCount">Inventory pending verification</span></div>
-<div class="listingGrid" id="listingGrid">
-<div class="emptyState"><div class="emptyIcon">⌕</div><h3>Account inventory is being prepared</h3><p>The previous live site only contained cosmetic gallery examples — it did not contain verified Fortnite account listings. Real account cards will appear here once actual stock details, locker screenshots, platform/access information and prices are added. No sample accounts or made-up locker counts are shown as real stock.</p></div>
-</div>
+<div class="sectionHead"><div><div class="eyebrow">THE MARKET</div><h2>Account catalogue</h2><p>Only real listings with seller-provided details belong here.</p></div><input class="search" id="listingSearch" type="search" placeholder="Search account listings…" aria-label="Search account listings"></div>
+<div class="catalogTools"><div class="filters" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Competitive">Competitive</button><button data-filter="OG">OG</button><button data-filter="Stacked">Stacked</button><button data-filter="Rare">Rare</button><button data-filter="Exclusive">Exclusive</button><button data-filter="Starter">Starter</button><button data-filter="NFA">NFA</button></div><span class="resultCount" id="resultCount">0 verified listings</span></div>
+<div class="emptyState" id="listingState"><div class="emptyIcon">⌕</div><h3>No account listings yet</h3><p>The old demo account and made-up locker totals have been removed. Add actual stock, ownership evidence, price, platform/access details and seller information through a secure admin system before publishing any listing. This static storefront does not pretend to verify account ownership.</p></div>
+</section>
+<section class="cosmeticsPanel" id="cosmetics">
+<div class="cosmeticsTop"><div><div class="eyebrow">LIVE GAME DATA</div><h2>Cosmetics explorer</h2><p>Look up real Fortnite cosmetic records and artwork.</p></div><span class="apiPill"><span class="apiDot" id="apiDot"></span><span id="apiStatus">API not queried</span></span></div>
+<div class="cosmeticSearchRow"><input class="search" id="cosmeticSearch" type="search" placeholder="Search a cosmetic — e.g. Black Knight" aria-label="Search Fortnite cosmetics"><button class="primary" id="cosmeticSearchBtn" type="button">Search cosmetics</button></div>
+<div class="cosmeticGrid" id="cosmeticGrid"><div class="apiMessage">Search the live cosmetics catalogue to load matching items.</div></div>
 </section>
 <section class="infoGrid" id="about">
-<article class="info"><b>Real locker details</b><p>Each future product card is designed to show the actual outfit count, notable cosmetics, platform/access details and price supplied for that account.</p></article>
-<article class="info"><b>Know what you're viewing</b><p>Competitive, OG, stacked and rare are storefront labels, not official Epic Games account classes. NFA is an access label, not a cosmetic category.</p></article>
-<article class="info"><b>Independent storefront</b><p>KRUSHYSTORE is not affiliated with Epic Games. Account sales or transfers may be restricted by Epic's terms; check the current rules before any transaction.</p></article>
+<article class="info"><b>Real locker details</b><p>Future listings should show actual cosmetic counts, locker screenshots, platform, access type, price and seller details. Counts must be supplied and checked, not guessed.</p></article>
+<article class="info"><b>Clear cosmetic data</b><p>The cosmetics explorer reads public cosmetic metadata. It does not connect to player accounts or prove that a seller owns an item.</p></article>
+<article class="info"><b>Independent storefront</b><p>KRUSHYSTORE is not affiliated with Epic Games. Account transfers may be restricted by Epic's terms. Check the current rules before any transaction.</p></article>
 </section>
 </main>
 <footer><div class="footerRow"><div><strong style="color:#e8eaf4;letter-spacing:1px">KRUSHYSTORE</strong><br>Fortnite account marketplace.</div><div class="notice">Independent fan-made storefront. Not affiliated with or endorsed by Epic Games.</div></div></footer>
 </div>
-<div id="detailPage" class="detailPage" hidden><div class="detailPageHeader"><button class="backStore" id="closeDetail" type="button">← BACK TO STORE</button><span>KRUSHY<em>STORE</em></span></div><div class="detailContent detailPageContent" id="detailContent"></div></div>
+<div class="modalOverlay" id="cosmeticModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal"><div class="modalHead"><h3 id="modalTitle">Cosmetic details</h3><button class="close" id="modalClose" type="button" aria-label="Close">×</button></div><div class="modalArt" id="modalArt"></div><div class="modalMeta" id="modalMeta"></div><p id="modalDescription"></p></div>
+</div>
 <script>
-const grid=document.getElementById('listingGrid');
-const count=document.getElementById('resultCount');
-const search=document.getElementById('search');
-let active='All';
-
-const testInventory={"Outfits (Skins)":200,"Back Blings":235,"Pickaxes":245,"Gliders":160,"Emotes":210,"Wraps":100,"Loading Screens":85,"Music Packs":60,"Contrails":50,"Banners & Sprays":100};
-const testCosmetics={
-"Outfits (Skins)":`Black Knight, Renegade Raider, Aerial Assault Trooper, Ghoul Trooper (OG), Skull Trooper (OG), Galaxy, Ikonik, Wonder, Honor Guard, Glow, Wildcat, Double Helix, Eon, Rogue Spider Knight, Dark Vertex, Neo Versa, Stealth Reflex, Travis Scott, Astro Jack, Midas, Meowscles, Brutus, TNTina, Skye, Agent Peely, Peely, P-1000, Omega, Carbide, Ragnarok, Drift, Calamity, Dire, Lynx, Zenith, The Ice King, Blackheart, Hybrid, Luxe, Rox, Vendetta, Catalyst, Ultima Knight, Eternal Knight, Fade, Jules, Siona, Thor, Iron Man, Wolverine, Storm, Mystique, Doctor Doom, She-Hulk, Groot, Mandalorian, Mancake, Kondor, Lexa, Menace, Agent Jones, Lara Croft, Raven, Raz, Spire Assassin, Rick Sanchez, Superman, Zyg, Sunny, Joey, Carnage, Charlotte, Torin, Fabio Sparklemane, J.B. Chimpanski, The Foundation, Spider-Man, Ronin, Harlowe, Shanta, Haven, Gumbo, Doctor Strange, Tsuki 2.0, Gunnar, The Imagined, Kiara K.O., Erisa, The Origin, Darth Vader, Indiana Jones, Evie, Snap, Adira, Stormfarer, Malik, Sabina, Spider-Gwen, Paradigm (Reality-659), Bytes, Lennox Rose, Meow Skulls, Twyn, Grriz, Doom Slayer, Geralt of Rivia, Selene, Massai, Dusty, Nezumi, Helsie, Ageless, Eren Jaeger, Leon S. Kennedy, Claire Redfield, Kratos, Master Chief, Chun-Li, Ryu, Cammy, Guile, Sakura, Blanka, Spider-Man (Zero), Miles Morales, Spider-Man 2099, Goku, Vegeta, Beerus, Bulma, Gohan, Piccolo, Goku Black, Naruto Uzumaki, Sasuke Uchiha, Sakura Haruno, Kakashi Hatake, Itachi Uchiha, Gaara, Hinata Hyuga, Orochimaru, Gojo Satoru, Yuji Itadori, Megumi Fushiguro, Nobara Kugisaki, Deku, All Might, Bakugo, Todoroki, Ochaco, Aura, Crystal, Siren, Focus, Dynamo, Soccer Skin (Poised Playmaker), Soccer Skin (Clinical Crosser), Harley Quinn, Catwoman, Batman Zero, The Batman Who Laughs, Joker, Poison Ivy, Midas Rex, Marshmello, Major Lazer, Ariana Grande, Bruno Mars, Anderson .Paak, LeBron James, Neymar Jr, Harry Kane, Marco Reus, Chloe Kim, Bugha, Lachlan, LazarBeam, Loserfruit, Ninja, SypherPK, Nick Eh 30, Rubius, TheGrefg, Flakes Power, Sparkle Specialist, Blue Squire, Royale Knight, Elite Agent, The Reaper, Rust Lord, Moonwalker, Mission Specialist, Dark Voyager, Teknique, Zoey, Valor, Sun Strider, Redline, Sledgehammer, Rook, DJ Yonder, Fable, Giddy-up, Dusk, Nightshade, Onesie, Powder, Trog, Peely Bone, Fishstick, Bushranger, Kit, Jules (Beach), Midas (Shadow), Chaos Agent, Dark Bomber, Brite Bomber, Skull Ranger, Red Knight, Love Ranger, Cuddle Team Leader`,
-"Back Blings":`Black Shield, Red Shield, Royale Shield, Squire Shield, Love Wings, Frozen Love Wings, Dark Wings, Shadow Wings, Batman Cape, Kylo's Cape, Thor's Cloak, Wolfpack, Deadpool's Katanas, Snake Eyes Katana, Backup Plan, Galactic Disc, Black Hole, Zero Point, Portal, Rift Butterfly, Ice Mantle, Frozen Shroud, Offworld Rig, Astro, Dark Matter, Scaly, Hatchling, Brite Bag, Cuddle Bow, Sun Sprout, Bonesy, Kyo, Kitsune, Ohm, Baby Yoda (Grogu), Rocket, Lil' Kev, Cube Aether, Kevin, Astroworld, Cactus Jack, Skellemint, Spectral Spine, Ghost Portal, Proton Pack, Ectoplasm, FNCS Shield, World Cup Trophy, Stark Satchel, Iron Man Backplate, Wolverine's Trophy, Groot's Sapling, Web-Shooter, Spider-Drone, Venom, Carnage Tendrils, Peely Whip, Fishstick's Bowl, Dorsal Destroyer, Golf Bag, Safecracker, Cash Flow, Jade Dragon, Golden Dragon, Magma Cape, Molten Valkyrie Wings, Lava Wings, Vault, Bunker, Wings of Valor, Skyward, Jet Engine, Cyber, Tech, Circuit, Motherboard, Server, Battery, Power Cell, Reactor, Plasma, Hologram, Pixel, Arcade, Gamepad, Headset, Boombox, Camera, Lens, Tripod, Clapperboard`,
-"Pickaxes":`Raiders Revenge, AC/DC, Reaper, Star Wand, Merry Mint Axe, Candy Axe, Ice Breaker, Crowbar, Driver, Batsickle, Studded Axe, Vision, Harley Hitter, Leviathan Axe, Catwoman's Grappling Claw, Cold Snap, Minty Pickaxe, FNCS Axe of Champions, Spectral Axe, Rainbow Smash, Pick Squeak, Party Animal, Rift Edge, Permafrost, Trusty No. 2, Eva, Gale Force, Lollipopper, Onslaught, Plunja, Ice Scepter, Scratchmark, Dragon's Claw, Marshy Smasher, Diamond Jack, Mjolnir, Stormbreaker, Adamantium Claws, Hulkbuster, Mark 85 Energy Blade, Hand of Lightning, Staff of Doom, Groot's Sapling, Gilded Scepter, Oath & Sorrow, Beskar Spear, Amban Sniper Rifle, Gaffi Stick, Dark Saber, Lightsaber, Rey's Quarterstaff, Riot Control Baton, Web-Slicers, Symbiote Slasher, Spider-Ham's Mallet, Gwen's Spider-Hammer, Carnage Cleaver, Venom Blade, Crucible Blade, Banana Axe, Peely Pick, Fresh Cut, Harmonic Axes, Vox, Cosmic Cleavers, Sparkle Scythe, Boulder Breakers, Sludgehammer, Bank Shots, Sky Ray, Thunder Crash, Dark Shard, Cube Axe, Crystal, Prism, Gemstone, Diamond, Ruby, Emerald, Sapphire, Amethyst, Obsidian, Onyx, Pearl, Opal, Jade, Amber, Trident, Harpoon, Anchor, Oar, Paddle, Ice Pick, Shovel, Hammer, Wrench, Pipe Wrench, Sledgehammer, Mallet, Bat, Mace, Spear, Lance, Glaive, Naginata, Katana, Tanto, Broadsword, Longsword, Claymore, Rapier, Cutlass, Saber, Dagger, Kunai, Sai, Shuriken, Boomerang, Chakram, Whip, Chain, Rope, Vine, Branch, Stone, Rock, Brick, Metal, Iron, Steel, Copper, Bronze, Silver, Gold, Platinum, Titanium, Chrome, Neon, Laser, Plasma, Photon, Quantum, Cosmic, Astral, Galactic, Nebula, Supernova, Black Hole, Void, Shadow, Midnight, Eclipse, Twilight, Magic, Mystic, Arcane, Rune, Spell, Curse, Charm, Potion, Elixir, Witch, Wizard, Warlock, Mage, Druid, Paladin, Knight, Warrior, Rogue, Assassin, Ninja, Samurai, Viking, Pirate, Cowboy, Sheriff, Outlaw, Bandit, Mercenary, Soldier, Trooper, Ranger, Scout, Sniper, Medic, Engineer, Pilot, Racer`
-};
-
-const imageMap={
-"Black Knight":"https://fortnite-api.com/images/cosmetics/br/cid_035_athena_commando_m_medieval/icon.png","Renegade Raider":"https://image.fnbr.co/outfit/5ab17d925f957f27504aa53d/variant1.png","Aerial Assault Trooper":"https://cdn.sanity.io/images/ccckgjf9/production/b284ecb35ebc7254519e7e46a938dba5a5333c97-512x512.webp?auto=format&fit=scale&max-h=1080&max-w=1920&q=50","Ghoul Trooper (OG)":"https://liquipedia.net/commons/images/9/9d/Fortnite_Ghoul_Trooper.png","Skull Trooper (OG)":"https://liquipedia.net/commons/images/4/46/Fortnite_Skull_Trooper.png","Ikonik":"https://image.fnbr.co/outfit/5c77cf5562617938a949f10e/icon.png","Wonder":"https://vignette.wikia.nocookie.net/fortnite/images/1/18/Wonder_-_Outfit_-_Fortnite.png/revision/latest?cb=20200102180700","Honor Guard":"https://image.fnbr.co/outfit/5c5027a7b2c4cc4ffabd24bb/icon.png","Wildcat":"https://static.wikia.nocookie.net/fortnite/images/0/05/Wildcat_-_Outfit_-_Fortnite.png/revision/latest?cb=20240917080849","Glow":"https://fortnite-api.com/images/cosmetics/br/cid_479_athena_commando_f_davinci/icon.png","Galaxy":"https://pbs.twimg.com/media/FzGh7fKaQAEwHoi.jpg",
-"Renegade Raider":"https://fortnite-api.com/images/cosmetics/br/cid_028_athena_commando_f_recon/icon.png",
-"Aerial Assault Trooper":"https://fortnite-api.com/images/cosmetics/br/cid_017_athena_commando_m/icon.png",
-"Ghoul Trooper (OG)":"https://fortnite-api.com/images/cosmetics/br/cid_029_athena_commando_f_halloween/variants/material/mat3.png",
-"Skull Trooper (OG)":"https://fortnite-api.com/images/cosmetics/br/cid_030_athena_commando_m_halloween/icon.png",
-"Galaxy":"https://fortnite-api.com/images/cosmetics/br/cid_384_athena_commando_m_space/icon.png",
-"Travis Scott":"https://fortnite-api.com/images/cosmetics/br/cid_387_athena_commando_m_travis/icon.png",
-"Midas":"https://fortnite-api.com/images/cosmetics/br/cid_559_athena_commando_m_midas/icon.png",
-"Spider-Man":"https://fortnite-api.com/images/cosmetics/br/cid_703_athena_commando_m_spiderman/icon.png",
-"Spider-Gwen":"https://fortnite-api.com/images/cosmetics/br/cid_720_athena_commando_f_spidergwen/icon.png",
-"Darth Vader":"https://fortnite-api.com/images/cosmetics/br/cid_924_athena_commando_m_darthvader/icon.png",
-"Master Chief":"https://fortnite-api.com/images/cosmetics/br/cid_842_athena_commando_m_masterchief/icon.png",
-"Kratos":"https://fortnite-api.com/images/cosmetics/br/cid_695_athena_commando_m_kratos/icon.png",
-"Chun-Li":"https://fortnite-api.com/images/cosmetics/br/cid_711_athena_commando_f_chunli/icon.png",
-"Marshmello":"https://fortnite-api.com/images/cosmetics/br/cid_066_athena_commando_m_mellow/icon.png",
-"Black Shield":"https://fortnite-api.com/images/cosmetics/br/bid_001_blackknightshield/icon.png",
-"Love Wings":"https://fortnite-api.com/images/cosmetics/br/bid_023_valentineswings/icon.png",
-"Baby Yoda (Grogu)":"https://fortnite-api.com/images/cosmetics/br/bid_687_grogu/icon.png",
-"FNCS Shield":"https://fortnite-api.com/images/cosmetics/br/bid_850_fncsbackbling/icon.png",
-"Ghost Portal":"https://fortnite-api.com/images/cosmetics/br/bid_413_ghostportal/icon.png",
-"Web-Shooter":"https://fortnite-api.com/images/cosmetics/br/bid_704_spiderman/icon.png",
-"Raiders Revenge":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_013/icon.png",
-"AC/DC":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_015/icon.png",
-"Reaper":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_019/icon.png",
-"Star Wand":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_076_starwand/icon.png",
-"Candy Axe":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_040_candyaxe/icon.png",
-"Ice Breaker":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_067_icebreaker/icon.png",
-"Driver":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_077_driver/icon.png",
-"Leviathan Axe":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_211_leviathanaxe/icon.png",
-"Mjolnir":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_258_mjolnir/icon.png",
-"Stormbreaker":"https://fortnite-api.com/images/cosmetics/br/pickaxe_id_257_stormbreaker/icon.png"
-};
-
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function listItems(text){return (text||'').split(',').map(x=>x.trim()).filter(Boolean);}
-function art(name,category){const u=imageMap[name];if(u){const proxied='https://wsrv.nl/?url='+encodeURIComponent(u);return '<img loading="lazy" referrerpolicy="no-referrer" src="'+proxied+'" alt="'+esc(name)+'" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false"><span class="artFallback" hidden></span>';}return '<span class="artFallback" aria-label="Fortnite cosmetic artwork"></span>';}
-function cosmeticCard(name,category){return '<div class="cosmeticCard">'+art(name,category)+'<span>'+esc(name)+'</span></div>';}
-
-function renderAccount(){
- const cats=Object.keys(testInventory);
- const filtered=active==='All'?cats:cats.filter(c=>c.startsWith(active));
- const preview=listItems(testCosmetics["Outfits (Skins)"]).slice(0,8);
- const card='<article class="listing accountProduct" data-open-account="1"><div class="accountCover"><div class="accountArtHero">'+art("Black Knight")+'</div><div class="testBadge">TEST ACCOUNT</div><div class="pendingBadge">PRICE PENDING</div></div><div class="accountBody"><div class="accountEyebrow">USER-PROVIDED TEST INVENTORY</div><h3>KrushyStore Test Account</h3><p>Large stacked locker collection with OG, exclusive, crossover and competitive cosmetics supplied for catalogue testing.</p><div class="accountStats">'+cats.slice(0,6).map(c=>'<div><b>'+testInventory[c]+'</b><span>'+esc(c.replace(' (Skins)',''))+'</span></div>').join('')+'</div><div class="miniCosmetics">'+preview.map(n=>cosmeticCard(n,"Outfit")).join('')+'</div><div class="accountBottom"><span>'+Object.values(testInventory).reduce((sum,v)=>sum+v,0)+' owner-reported cosmetics*</span><button type="button" class="viewAccount">View account →</button></div></div></article>';
- grid.innerHTML=card;
- count.textContent='1 test account';
- document.querySelector('[data-open-account="1"]').addEventListener('click',openAccount);
+(function(){
+"use strict";
+const API="https://fortnite-api.com/v2/cosmetics/br/search/all";
+const $=id=>document.getElementById(id);
+const grid=$("cosmeticGrid"),search=$("cosmeticSearch"),status=$("apiStatus"),dot=$("apiDot");
+let currentCategory="All",lastResults=[];
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function setApiState(message,state){status.textContent=message;dot.className="apiDot"+(state?" "+state:"");}
+function showMessage(message){grid.innerHTML='<div class="apiMessage">'+escapeHtml(message)+'</div>';}
+function cosmeticImage(item){const images=item&&item.images||{};return images.featured||images.icon||images.smallIcon||"";}
+function showCosmetic(item){
+ const name=item.name||"Unknown cosmetic",image=cosmeticImage(item),rarity=item.rarity&&item.rarity.displayValue||"Unknown rarity",type=item.type&&item.type.displayValue||"Cosmetic";
+ $("modalTitle").textContent=name;
+ $("modalArt").innerHTML=image?'<img src="'+escapeHtml(image)+'" alt="'+escapeHtml(name)+'" referrerpolicy="no-referrer">':'<span class="fallback">✦</span>';
+ $("modalMeta").innerHTML='<span class="chip">'+escapeHtml(type)+'</span><span class="chip">'+escapeHtml(rarity)+'</span>'+(item.set&&item.set.text?'<span class="chip">'+escapeHtml(item.set.text)+'</span>':"");
+ $("modalDescription").textContent=item.description||"No description is available for this cosmetic.";
+ $("cosmeticModal").classList.add("open");
 }
-function openAccount(){
- document.querySelector('.wrap').hidden=true;
- const page=document.getElementById('detailPage'); page.hidden=false;
- const allCats=Object.keys(testInventory);
- const featured=listItems(testCosmetics["Outfits (Skins)"]).filter(n=>imageMap[n]).slice(0,15);
- const sections=allCats.map(cat=>{
-   const items=listItems(testCosmetics[cat]).slice(0,60);
-   const visual=items.length
-     ? items.map(n=>cosmeticCard(n,cat.replace(' (Skins)',''))).join('')
-     : '<div class="inventoryCountOnly"><b>'+testInventory[cat]+'</b><span>owner-reported items in this category</span></div>';
-   return '<section class="visualLockerSection"><div class="visualSectionHead"><div><div class="eyebrow">LOCKER CATEGORY</div><h2>'+esc(cat)+'</h2></div><span>'+testInventory[cat]+' owner-reported</span></div><div class="visualGrid">'+visual+'</div></section>';
- }).join('');
- document.getElementById('detailContent').innerHTML='<div class="detailHero accountDetailHero"><div class="featuredRender accountFeatured">'+art("Black Knight")+'</div><div><div class="eyebrow">TEST ACCOUNT • USER-PROVIDED</div><h1>KrushyStore Test Account</h1><p>Visual locker preview built from the inventory supplied for this test listing. Cosmetic artwork is shown only where a static artwork asset is mapped; unavailable artwork is not invented.</p><div class="detailStats">'+allCats.slice(0,8).map(c=>'<div class="detailStat"><b>'+listItems(testCosmetics[c]).length+'</b><small>'+esc(c.replace(' (Skins)',''))+'</small></div>').join('')+'</div><div class="priceLine"><span>PRICE</span><b>Pending</b></div></div></div><div class="inventoryNotice detailNotice">TEST DATA ONLY — not independently verified ownership. No checkout is enabled for this listing.</div><div class="featuredStrip"><div class="visualSectionHead"><div><div class="eyebrow">FEATURED COSMETICS</div><h2>Locker highlights</h2></div></div><div class="visualGrid featuredGrid">'+featured.map(n=>cosmeticCard(n,"Outfit")).join('')+'</div></div>'+sections+'<p class="detailFootnote">*Category totals are the owner-supplied counts. These are owner-reported test inventory figures, not independently verified ownership counts. The visual grid shows mapped artwork where available and uses a non-item-specific visual tile for remaining supplied names.</p>';
+function renderCosmetics(items){
+ lastResults=Array.isArray(items)?items:[];
+ if(!lastResults.length){showMessage("No cosmetics matched that search. Try a shorter name.");return;}
+ grid.innerHTML=lastResults.slice(0,36).map((item,index)=>{
+  const image=cosmeticImage(item),name=item.name||"Unknown cosmetic",type=item.type&&item.type.displayValue||"Cosmetic",rarity=item.rarity&&item.rarity.displayValue||"";
+  return '<button class="cosmeticCard" type="button" data-cosmetic-index="'+index+'"><span class="cosmeticArt">'+(image?'<img loading="lazy" src="'+escapeHtml(image)+'" alt="" referrerpolicy="no-referrer">':'<span class="fallback">✦</span>')+'</span><span class="cosmeticInfo"><b>'+escapeHtml(name)+'</b><small>'+escapeHtml(type)+(rarity?" · "+escapeHtml(rarity):"")+'</small></span></button>';
+ }).join("");
+ grid.querySelectorAll("[data-cosmetic-index]").forEach(button=>button.addEventListener("click",()=>showCosmetic(lastResults[Number(button.dataset.cosmeticIndex)])));
 }
-document.getElementById('closeDetail').addEventListener('click',()=>{document.getElementById('detailPage').hidden=true;document.querySelector('.wrap').hidden=false;window.scrollTo(0,0);});
-function setCategory(category){active=category;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===category));document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===category));document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});renderAccount();}
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.filter)));
-document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.cat)));
-search.addEventListener('input',renderAccount);
-document.getElementById('cartBtn').addEventListener('click',()=>alert('The test account is not purchasable yet. Price and access/platform details are still pending.'));
-renderAccount();
+async function searchCosmetics(){
+ const query=search.value.trim();
+ if(!query){showMessage("Enter a cosmetic name to search the live catalogue.");search.focus();return;}
+ setApiState("Loading live data","");
+ $("cosmeticSearchBtn").disabled=true;
+ showMessage("Searching Fortnite cosmetics…");
+ try{
+  const url=API+"?name="+encodeURIComponent(query)+"&matchMethod=contains&language=en";
+  const response=await fetch(url,{headers:{Accept:"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("The cosmetics API returned HTTP "+response.status+".");
+  const payload=await response.json();
+  if(payload.status&&payload.status!==200)throw new Error(payload.error||"The cosmetics API returned an error.");
+  const items=payload.data;
+  if(!Array.isArray(items))throw new Error("The API response did not contain a cosmetics list.");
+  renderCosmetics(items);
+  setApiState("Connected · "+items.length+" matches","ok");
+ }catch(error){
+  setApiState("Connection unavailable","bad");
+  showMessage((error&&error.message?error.message:"Could not load cosmetics.")+" Check your connection and try again.");
+ }finally{$("cosmeticSearchBtn").disabled=false;}
+}
+function setCategory(category){
+ currentCategory=category;
+ document.querySelectorAll("[data-cat]").forEach(button=>button.classList.toggle("active",button.dataset.cat===category));
+ document.querySelectorAll("[data-filter]").forEach(button=>button.classList.toggle("active",button.dataset.filter===category));
+ $("resultCount").textContent=category==="All"?"0 verified listings":"0 "+category+" listings";
+}
+document.querySelectorAll("[data-cat]").forEach(button=>button.addEventListener("click",()=>setCategory(button.dataset.cat)));
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>setCategory(button.dataset.filter)));
+$("listingSearch").addEventListener("input",function(){const q=this.value.trim();$("resultCount").textContent=q?"0 matches":"0 verified listings";});
+$("cosmeticSearchBtn").addEventListener("click",searchCosmetics);
+search.addEventListener("keydown",event=>{if(event.key==="Enter")searchCosmetics();});
+$("modalClose").addEventListener("click",()=>$("cosmeticModal").classList.remove("open"));
+$("cosmeticModal").addEventListener("click",event=>{if(event.target===$("cosmeticModal"))$("cosmeticModal").classList.remove("open");});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")$("cosmeticModal").classList.remove("open");});
+})();
 </script>
 </body>
 </html>
