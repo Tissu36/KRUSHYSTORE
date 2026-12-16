@@ -1,20 +1,20 @@
 # KRUSHYSTORE backend setup
 
 This repository's storefront uses Supabase for authentication, PostgreSQL, row-level security, and listing image storage. Vercel provides two serverless API routes:
-- \`GET /api/config\`: returns only the Supabase project URL and publishable key.
-- \`GET /api/cosmetics?name=...\`: proxies the public Fortnite cosmetics search endpoint.
+- `GET /api/config`: returns only the Supabase project URL and publishable key.
+- `GET /api/cosmetics?name=...`: proxies the public Fortnite cosmetics search endpoint.
 
 No payment provider is installed or configured in this build.
 
 ## 1. Create a dedicated Supabase project
 
-Use a project dedicated to KRUSHYSTORE. Do not reuse another app's database. In the Supabase SQL Editor, run \`supabase/schema.sql\`.
+Use a project dedicated to KRUSHYSTORE. Do not reuse another app's database. In the Supabase SQL Editor, run `supabase/schema.sql`.
 
 The schema creates:
-- \`profiles\` and private \`user_roles\`
-- \`listings\` with pending/approved/rejected moderation states
-- \`listing_reports\`
-- the public \`listing-images\` Storage bucket
+- `profiles` and private `user_roles`
+- `listings` with pending/approved/rejected moderation states
+- `listing_reports`
+- the public `listing-images` Storage bucket
 - RLS policies on every public table and Storage object policy
 
 ## 2. Configure authentication
@@ -33,8 +33,8 @@ Add these Environment Variables to the Vercel project for Production, Preview, a
 
 | Name | Value |
 | --- | --- |
-| \`SUPABASE_URL\` | Project URL from Supabase API settings |
-| \`SUPABASE_PUBLISHABLE_KEY\` | The project's publishable key (\`sb_publishable_...\`) |
+| `SUPABASE_URL` | Project URL from Supabase API settings |
+| `SUPABASE_PUBLISHABLE_KEY` | The project's publishable key (`sb_publishable_...`) |
 
 Redeploy after adding the variables. The publishable key is intentionally public and is safe only because RLS is enabled. Never place a Supabase secret/service-role key in the browser or GitHub.
 
@@ -44,19 +44,19 @@ Redeploy after adding the variables. The publishable key is intentionally public
 2. Confirm that email and sign in once so the profile and member role are created.
 3. In Supabase SQL Editor, run this statement after replacing the address:
 
-\`\`\`sql
+```sql
 update public.user_roles r
 set role = 'admin'
 from auth.users u
 where r.user_id = u.id
   and lower(u.email) = lower('YOUR_ADMIN_EMAIL');
-\`\`\`
+```
 
-Only the database owner should run this promotion query. Admin authorization is read from \`user_roles\`, never from editable user metadata.
+Only the database owner should run this promotion query. Admin authorization is read from `user_roles`, never from editable user metadata.
 
 ## 5. Deploy the moderation Edge Function
 
-Deploy \`supabase/functions/admin-listings/index.ts\` as the \`admin-listings\` Edge Function. Keep JWT verification enabled. The function validates the caller's JWT, checks their database role, and only then uses the server-side service role to read the moderation queue or approve/reject/remove listings.
+Deploy `supabase/functions/admin-listings/index.ts` as the `admin-listings` Edge Function. Keep JWT verification enabled. The function validates the caller's JWT, checks their database role, and only then uses the server-side service role to read the moderation queue or approve/reject/remove listings.
 
 The Supabase hosted Edge Function runtime supplies project environment variables. If your project uses custom secret names, configure the expected server-side secret without exposing it to the browser.
 
@@ -82,7 +82,7 @@ This integration uses SellAuth's hosted checkout link, so no SellAuth API key is
 - Promote an admin using the SQL above.
 - Confirm the admin dashboard can approve/reject a pending listing.
 - Confirm approved listings appear publicly and rejected/pending listings remain private.
-- Confirm a seller can upload only into their own UUID folder in \`listing-images\`.
+- Confirm a seller can upload only into their own UUID folder in `listing-images`.
 
 ## Scope and limitations
 
