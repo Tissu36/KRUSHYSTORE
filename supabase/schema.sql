@@ -21,7 +21,7 @@ create table if not exists public.user_roles (
 
 create table if not exists public.listings (
   id uuid primary key default gen_random_uuid(),
-  seller_id uuid not null references auth.users(id) on delete cascade,
+  seller_id uuid not null references public.profiles(id) on delete cascade,
   title text not null,
   description text not null default '',
   price_cad numeric(10,2) not null check (price_cad > 0 and price_cad <= 100000),
