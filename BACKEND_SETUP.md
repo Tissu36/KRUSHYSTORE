@@ -1,0 +1,78 @@
+# KRUSHYSTORE backend setup
+
+This repository's storefront uses Supabase for authentication, PostgreSQL, row-level security, and listing image storage. Vercel provides two serverless API routes:
+- \`GET /api/config\`: returns only the Supabase project URL and publishable key.
+- \`GET /api/cosmetics?name=...\`: proxies the public Fortnite cosmetics search endpoint.
+
+No payment provider is installed or configured in this build.
+
+## 1. Create a dedicated Supabase project
+
+Use a project dedicated to KRUSHYSTORE. Do not reuse another app's database. In the Supabase SQL Editor, run \`supabase/schema.sql\`.
+
+The schema creates:
+- \`profiles\` and private \`user_roles\`
+- \`listings\` with pending/approved/rejected moderation states
+- \`listing_reports\`
+- the public \`listing-images\` Storage bucket
+- RLS policies on every public table and Storage object policy
+
+## 2. Configure authentication
+
+In Supabase Authentication settings:
+- Enable Email + Password.
+- Set the Site URL to the deployed KRUSHYSTORE domain.
+- Add the deployed domain and local development URL to the redirect allow list.
+- Configure email delivery before requiring email confirmation in production.
+
+The frontend supports sign-up, sign-in, sign-out, email confirmation, and session persistence.
+
+## 3. Configure Vercel
+
+Add these Environment Variables to the Vercel project for Production, Preview, and Development:
+
+| Name | Value |
+| --- | --- |
+| \`SUPABASE_URL\` | Project URL from Supabase API settings |
+| \`SUPABASE_PUBLISHABLE_KEY\` | The project's publishable key (\`sb_publishable_...\`) |
+
+Redeploy after adding the variables. The publishable key is intentionally public and is safe only because RLS is enabled. Never place a Supabase secret/service-role key in the browser or GitHub.
+
+## 4. Promote the first administrator
+
+1. Sign up on KRUSHYSTORE using the email that should own the admin account.
+2. Confirm that email and sign in once so the profile and member role are created.
+3. In Supabase SQL Editor, run this statement after replacing the address:
+
+\`\`\`sql
+update public.user_roles r
+set role = 'admin'
+from auth.users u
+where r.user_id = u.id
+  and lower(u.email) = lower('YOUR_ADMIN_EMAIL');
+\`\`\`
+
+Only the database owner should run this promotion query. Admin authorization is read from \`user_roles\`, never from editable user metadata.
+
+## 5. Deploy the moderation Edge Function
+
+Deploy \`supabase/functions/admin-listings/index.ts\` as the \`admin-listings\` Edge Function. Keep JWT verification enabled. The function validates the caller's JWT, checks their database role, and only then uses the server-side service role to read the moderation queue or approve/reject/remove listings.
+
+The Supabase hosted Edge Function runtime supplies project environment variables. If your project uses custom secret names, configure the expected server-side secret without exposing it to the browser.
+
+## 6. Verify
+
+- Create a regular account and confirm it can submit a listing.
+- Confirm a regular account cannot see unapproved listings or approve its own listing.
+- Promote an admin using the SQL above.
+- Confirm the admin dashboard can approve/reject a pending listing.
+- Confirm approved listings appear publicly and rejected/pending listings remain private.
+- Confirm a seller can upload only into their own UUID folder in \`listing-images\`.
+
+## Scope and limitations
+
+- Payments are intentionally excluded as requested.
+- Fortnite cosmetics metadata is not proof that a seller owns a cosmetic or account.
+- Account ownership, recovery access, and transferability cannot be verified by the public cosmetics API.
+- The marketplace should not request passwords, recovery codes, or other account credentials from sellers or buyers.
+- Check Epic Games' current terms before enabling account-transfer listings.
