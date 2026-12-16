@@ -59,6 +59,9 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 .listingReport{font-size:8px;padding:7px 9px}
 .authModal{display:grid;gap:11px}.authModal>p{margin:0}
 .authSubmit{width:100%}
+.paymentPanel{display:flex;justify-content:space-between;align-items:center;gap:22px;margin:35px 0;padding:24px;border:1px solid #ffffff1b;border-radius:18px;background:linear-gradient(115deg,#171625,#14222e)}
+.paymentCopy{max-width:650px}.paymentCopy h2{font-size:24px;letter-spacing:-.7px;margin:8px 0}.paymentCopy p{font-size:11px;color:#aeb7ca;line-height:1.7;margin:0 0 9px}.paymentStatus{font-size:10px;color:#aeb7ca}.paymentAction{display:grid;justify-items:end;gap:9px;min-width:210px}.paymentMarks{display:flex;gap:7px}.paymentMarks span{font-size:9px;font-weight:900;border:1px solid #ffffff25;border-radius:8px;padding:7px 10px;background:#ffffff09}.paymentButton{white-space:nowrap}.paymentAction small{font-size:8px;color:#909bb0;text-align:right;max-width:240px}
+@media(max-width:700px){.paymentPanel{align-items:flex-start;flex-direction:column}.paymentAction{justify-items:start}.paymentAction small{text-align:left}}
 #listingResults>.emptyState{grid-column:1/-1}
 @media(max-width:850px){.listingResults{grid-template-columns:repeat(2,minmax(0,1fr))}.accountColumns{grid-template-columns:1fr}}
 @media(max-width:620px){#authButtons{gap:5px}.navAuth{padding:8px;font-size:9px}.accountPanel{padding:14px}.listingResults{grid-template-columns:1fr}.listingThumb{height:190px}.formGrid{grid-template-columns:1fr}.moderationRow{align-items:flex-start;flex-direction:column}}
@@ -118,6 +121,10 @@ footer{border-top:1px solid #ffffff14;padding:24px 0 36px;margin-top:38px;color:
 <div class="cosmeticsTop"><div><div class="eyebrow">LIVE GAME DATA</div><h2>Cosmetics explorer</h2><p>Look up real Fortnite cosmetic records and artwork.</p></div><span class="apiPill"><span class="apiDot" id="apiDot"></span><span id="apiStatus">API not queried</span></span></div>
 <div class="cosmeticSearchRow"><input class="search" id="cosmeticSearch" type="search" placeholder="Search a cosmetic — e.g. Black Knight" aria-label="Search Fortnite cosmetics"><button class="primary" id="cosmeticSearchBtn" type="button">Search cosmetics</button></div>
 <div class="cosmeticGrid" id="cosmeticGrid"><div class="apiMessage">Search the live cosmetics catalogue to load matching items.</div></div>
+</section>
+<section class="paymentPanel" id="payments">
+<div class="paymentCopy"><div class="eyebrow">SECURE HOSTED CHECKOUT</div><h2>Checkout powered by SellAuth</h2><p>Continue to your configured SellAuth checkout to see the payment methods enabled in that store. PayPal and supported crypto options depend on your SellAuth account configuration.</p><span id="paymentStatus" class="paymentStatus" aria-live="polite">Checking checkout availability…</span></div>
+<div class="paymentAction"><div class="paymentMarks"><span>PayPal*</span><span>Crypto*</span></div><a id="sellauthCheckout" class="primary paymentButton hidden" href="#" target="_blank" rel="noopener noreferrer">Continue to secure checkout ↗</a><small>*Only methods enabled in your SellAuth store will appear.</small></div>
 </section>
 <section class="infoGrid" id="about">
 <article class="info"><b>Real locker details</b><p>Future listings should show actual cosmetic counts, locker screenshots, platform, access type, price and seller details. Counts must be supplied and checked, not guessed.</p></article>
