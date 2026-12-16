@@ -1,0 +1,4 @@
+project_id = "krushystore"
+
+[functions.admin-listings]
+verify_jwt = true
